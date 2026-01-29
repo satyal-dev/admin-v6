@@ -1,0 +1,5 @@
+{
+  "name": "Modern SaaS Dashboard Refactor",
+  "description": "A high-performance, mobile-first dashboard refactored entirely to use Tailwind CSS, featuring a reusable Date Range Picker and consistent design patterns.",
+  "requestFramePermissions": []
+}
