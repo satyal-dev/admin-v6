@@ -132,12 +132,12 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
   return (
     <div className={`w-full space-y-2 relative ${className}`}>
       {label && (
-        <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">
+        <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">
           {label}
         </label>
       )}
       <div className="relative group" ref={refs.setReference}>
-        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors">
+        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors">
           <AppIcon icon={LeadingIcon} size={20} />
         </div>
         <input
@@ -152,8 +152,8 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
             onKeyDown: handleKeyDown,
             placeholder,
             className: `
-              flex h-11 w-full rounded-lg border border-gray-200 bg-white pl-11 pr-10 py-2.5 text-base 
-              focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 
+              flex h-11 w-full rounded-lg border border-slate-800 bg-slate-900/80 pl-11 pr-10 py-2.5 text-base 
+              focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400 hover:border-slate-700 transition-shadow shadow-inner shadow-black/10 focus:shadow-blue-500/10 motion-reduce:transition-none
               transition-all ${error ? 'border-red-500' : ''}
             `,
           })}
@@ -166,7 +166,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
               onClear?.();
               setIsOpen(false);
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-600 p-1"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-300 p-1"
           >
             <AppIcon icon={ICONS.X} size={16} strokeWidth={2.5} />
           </button>
@@ -180,7 +180,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
               {...getFloatingProps({
                 ref: refs.setFloating,
                 style: floatingStyles,
-                className: "z-[100] bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden pointer-events-auto",
+                className: "z-[100] bg-slate-900/95 border border-slate-800/80 rounded-xl shadow-2xl shadow-black/50 overflow-hidden pointer-events-auto backdrop-blur-sm",
               })}
             >
               <div className="max-h-[300px] overflow-y-auto custom-scrollbar p-1.5 space-y-1">
@@ -188,7 +188,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
                   <>
                     {!inputValue && sections?.recent && sections.recent.length > 0 && (
                       <div className="mb-2">
-                        <div className="px-2 py-1.5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Recent</div>
+                        <div className="px-2 py-1.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Recent</div>
                         {sections.recent.map((opt, idx) => (
                           <AutocompleteItem
                             key={`recent-${opt.id}`}
@@ -207,7 +207,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
                       </div>
                     )}
                     
-                    <div className="px-2 py-1.5 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    <div className="px-2 py-1.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">
                       {inputValue ? 'Results' : 'Suggestions'}
                     </div>
                     {filteredOptions.map((opt, idx) => (
@@ -227,7 +227,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
                     ))}
                   </>
                 ) : (
-                  <div className="py-8 text-center text-gray-400">
+                  <div className="py-8 text-center text-slate-500">
                     <AppIcon icon={ICONS.Search} size={32} className="mx-auto mb-2 opacity-20" />
                     <p className="text-sm font-medium">No results found</p>
                   </div>
@@ -256,23 +256,23 @@ const AutocompleteItem = React.forwardRef<HTMLDivElement, AutocompleteItemProps>
         aria-selected={active}
         className={`
           flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-all
-          ${active ? 'bg-blue-600 text-white shadow-md' : 'hover:bg-gray-50 text-gray-900'}
+          ${active ? 'bg-blue-600/90 text-white shadow-lg shadow-blue-500/25' : 'hover:bg-slate-900 text-slate-100'}
         `}
         {...props}
       >
         <div className={`
           w-9 h-9 rounded-lg flex items-center justify-center shrink-0
-          ${active ? 'bg-white/20' : 'bg-gray-100'}
+          ${active ? 'bg-blue-500/15 text-blue-50' : 'bg-slate-900/80'}
         `}>
           <AppIcon 
             icon={option.icon || ICONS.Users} 
             size={18} 
-            className={active ? 'text-white' : 'text-gray-500'} 
+            className={active ? 'text-white' : 'text-slate-400'} 
           />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <p className={`text-sm font-bold truncate ${active ? 'text-white' : 'text-gray-900'}`}>
+            <p className={`text-sm font-bold truncate ${active ? 'text-white' : 'text-slate-100'}`}>
               {option.label}
             </p>
             {option.status && (
@@ -282,7 +282,7 @@ const AutocompleteItem = React.forwardRef<HTMLDivElement, AutocompleteItemProps>
             )}
           </div>
           {option.sublabel && (
-            <p className={`text-[11px] font-semibold truncate ${active ? 'text-blue-100' : 'text-gray-500'}`}>
+            <p className={`text-[11px] font-semibold truncate ${active ? 'text-blue-100' : 'text-slate-500'}`}>
               {option.sublabel}
             </p>
           )}

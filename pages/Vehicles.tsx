@@ -39,7 +39,7 @@ const Vehicles: React.FC = () => {
       />
 
       <Card>
-        <div className="p-4 border-b border-gray-100 bg-gray-50/30">
+        <div className="p-4 border-b border-slate-800 bg-slate-900/30">
           <Input 
             placeholder="Search make, model, rego..." 
             className="max-w-md" 
@@ -51,19 +51,19 @@ const Vehicles: React.FC = () => {
         {filteredVehicles.length > 0 ? (
           <Table headers={['Asset Info', 'Registration', 'VIN', 'Odometer', 'Status', 'Actions']}>
             {filteredVehicles.map(vehicle => (
-              <tr key={vehicle.id} className="hover:bg-gray-50/50 transition-colors group">
+              <tr key={vehicle.id} className="hover:bg-slate-900/50 transition-colors group">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-9 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden border border-gray-200 shrink-0 shadow-sm">
+                    <div className="w-12 h-9 rounded-lg bg-slate-900 flex items-center justify-center overflow-hidden border border-slate-800 shrink-0 shadow-sm">
                       {vehicle.images?.[0] ? (
                         <img src={vehicle.images[0]} className="w-full h-full object-cover" alt={vehicle.model} />
                       ) : (
-                        <AppIcon icon={ICONS.Car} className="text-gray-300" size={20} />
+                        <AppIcon icon={ICONS.Car} className="text-slate-300" size={20} />
                       )}
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-gray-900 leading-none">{vehicle.year} {vehicle.make}</p>
-                      <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wider mt-1">{vehicle.model}</p>
+                      <p className="text-sm font-bold text-slate-100 leading-none">{vehicle.year} {vehicle.make}</p>
+                      <p className="text-[11px] text-slate-500 font-bold uppercase tracking-wider mt-1">{vehicle.model}</p>
                     </div>
                   </div>
                 </td>
@@ -71,12 +71,12 @@ const Vehicles: React.FC = () => {
                   <Badge variant="neutral" className="font-mono text-[11px] tracking-normal">{vehicle.registration}</Badge>
                 </td>
                 <td className="px-6 py-4">
-                  <p className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-tighter truncate max-w-[120px]">{vehicle.vin}</p>
+                  <p className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-tighter truncate max-w-[120px]">{vehicle.vin}</p>
                 </td>
                 <td className="px-6 py-4">
-                  <p className="text-sm font-bold text-gray-700">
+                  <p className="text-sm font-bold text-slate-200">
                     {vehicle.odometer.toLocaleString()} 
-                    <span className="text-[10px] text-gray-400 uppercase font-bold ml-1 tracking-widest">Km</span>
+                    <span className="text-[10px] text-slate-500 uppercase font-bold ml-1 tracking-widest">Km</span>
                   </p>
                 </td>
                 <td className="px-6 py-4">
@@ -88,7 +88,7 @@ const Vehicles: React.FC = () => {
                   <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Button variant="ghost" size="sm" className="p-2 h-auto" onClick={() => navigate(`/vehicles/${vehicle.id}`)}><AppIcon icon={ICONS.Eye} /></Button>
                     <Button variant="ghost" size="sm" className="p-2 h-auto" onClick={() => navigate(`/vehicles/${vehicle.id}?edit=general`)}><AppIcon icon={ICONS.Edit} /></Button>
-                    <Button variant="ghost" size="sm" className="p-2 h-auto text-red-500 hover:bg-red-50" onClick={() => handleDelete(vehicle.id)}><AppIcon icon={ICONS.Trash} /></Button>
+                    <Button variant="ghost" size="sm" className="p-2 h-auto text-red-300 hover:bg-red-500/10" onClick={() => handleDelete(vehicle.id)}><AppIcon icon={ICONS.Trash} /></Button>
                   </div>
                 </td>
               </tr>

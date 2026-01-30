@@ -91,17 +91,17 @@ const SignUp: React.FC<SignUpProps> = ({ onLogin }) => {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-100"></div>
+            <div className="w-full border-t border-slate-800"></div>
           </div>
           <div className="relative flex justify-center text-xs uppercase tracking-[0.2em] font-black text-slate-300">
-            <span className="bg-white px-4">OR</span>
+            <span className="bg-slate-900 px-4">OR</span>
           </div>
         </div>
 
         <div className="space-y-4 text-center">
           <Button 
             variant="social" 
-            className="w-full h-14 font-bold border-slate-200" 
+            className="w-full h-14 font-bold border-slate-800" 
             onClick={() => navigate('/')}
             icon={<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-5 h-5" />}
           >

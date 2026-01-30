@@ -36,7 +36,7 @@ export const PageContainer: React.FC<{ children: React.ReactNode; variant?: 'lis
 }) => {
   const widths = {
     list: 'max-w-[1400px]', 
-    form: 'max-w-[1024px]', 
+    form: 'max-w-[1080px]', 
     details: 'max-w-[1400px]' 
   };
   return (
@@ -58,17 +58,17 @@ export const PageHeader: React.FC<{
         {backAction && (
           <button 
             onClick={backAction}
-            className="p-1.5 -ml-1.5 rounded-md hover:bg-gray-100 text-gray-500 transition-colors"
+            className="p-1.5 -ml-1.5 rounded-md hover:bg-slate-800/70 text-slate-400 transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:outline-none"
             aria-label="Go back"
           >
             <AppIcon icon={ICONS.ChevronLeft} size={20} strokeWidth={2.5} />
           </button>
         )}
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-100">
           {title}
         </h1>
       </div>
-      {description && <p className="text-base text-gray-500 font-medium max-w-2xl leading-relaxed">{description}</p>}
+      {description && <p className="text-base text-slate-400 font-medium max-w-2xl leading-relaxed">{description}</p>}
     </div>
     {actions && <div className="flex items-center gap-3 shrink-0 no-print">{actions}</div>}
   </header>
@@ -92,15 +92,15 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props 
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-xl gap-2.5 shrink-0 select-none active:scale-[0.98]';
+  const baseStyles = 'inline-flex items-center justify-center font-semibold transition-colors transition-shadow duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:opacity-50 disabled:pointer-events-none rounded-xl gap-2.5 shrink-0 select-none active:scale-[0.985] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:shadow-none motion-reduce:active:scale-100';
   
   const variants = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm border border-transparent',
-    secondary: 'bg-white border border-gray-200 text-gray-900 hover:bg-gray-50 shadow-sm',
-    outline: 'border border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-900',
-    ghost: 'hover:bg-gray-100 text-gray-600 border border-transparent',
-    danger: 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-100',
-    social: 'bg-white border border-gray-200 text-gray-900 hover:bg-gray-50 shadow-sm',
+    primary: 'bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/35 focus-visible:shadow-blue-500/40 border border-blue-500/30',
+    secondary: 'bg-slate-800/80 border border-slate-700 text-slate-100 hover:bg-slate-800 hover:border-slate-600 shadow-sm shadow-black/20',
+    outline: 'border border-slate-700 text-slate-100 hover:bg-slate-900 hover:border-slate-600',
+    ghost: 'text-slate-200 hover:bg-slate-800/70 border border-transparent',
+    danger: 'bg-red-500/15 text-red-200 hover:bg-red-500/20 border border-red-500/25',
+    social: 'bg-slate-800 border border-slate-700 text-slate-100 hover:bg-slate-700',
   };
 
   const sizes = {
@@ -138,26 +138,26 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const Input: React.FC<InputProps> = ({ label, error, icon, className = '', ...props }) => {
   return (
     <div className="w-full space-y-2">
-      {label && <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">{label}</label>}
+      {label && <label className="text-sm font-medium text-slate-300 ml-0.5">{label}</label>}
       <div className="relative group">
         {icon && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors">
             {icon}
           </div>
         )}
         <input
           className={`
-            flex h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-base ring-offset-white 
-            placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
-            disabled:cursor-not-allowed disabled:opacity-50 transition-all
+            flex h-12 w-full rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-3 text-base text-slate-100 ring-offset-slate-900
+            placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400 hover:border-slate-700
+            disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 shadow-inner shadow-black/10 focus:shadow-blue-500/10 motion-reduce:transition-none caret-blue-400
             ${icon ? 'pl-12' : ''}
-            ${error ? 'border-red-500 focus:ring-red-500/10' : ''}
+            ${error ? 'border-red-500 focus:ring-red-500/20 focus:border-red-400' : ''}
             ${className}
           `}
           {...props}
         />
       </div>
-      {error && <p className="text-sm text-red-600 font-bold ml-0.5 mt-1">{error}</p>}
+      {error && <p className="text-sm text-red-400 font-bold ml-0.5 mt-1">{error}</p>}
     </div>
   );
 };
@@ -175,10 +175,10 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({ options, val
   const widthPercentage = 100 / options.length;
 
   return (
-    <div className={`relative flex bg-gray-100 p-1 rounded-xl w-full h-12 ${className}`}>
+    <div className={`relative flex bg-slate-900/70 p-1 rounded-xl w-full h-12 border border-slate-800 shadow-inner shadow-black/30 ${className}`}>
       {/* Background Slider */}
       <div 
-        className="absolute top-1 bottom-1 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out"
+        className="absolute top-1 bottom-1 bg-slate-800/90 rounded-lg shadow-sm shadow-black/30 transition-all duration-300 ease-out motion-reduce:transition-none"
         style={{ 
           width: `calc(${widthPercentage}% - 8px)`, 
           left: `calc(${activeIndex * widthPercentage}% + 4px)` 
@@ -189,7 +189,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({ options, val
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`relative z-10 flex-1 text-sm font-bold transition-colors ${value === opt.value ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`relative z-10 flex-1 text-sm font-bold transition-colors motion-reduce:transition-none ${value === opt.value ? 'text-slate-100' : 'text-slate-400 hover:text-slate-200'}`}
         >
           {opt.label}
         </button>
@@ -200,7 +200,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({ options, val
 
 // --- CARD ---
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden ${className}`}>
+  <div className={`bg-slate-900/80 rounded-2xl border border-slate-800/60 shadow-xl shadow-black/25 backdrop-blur-[2px] overflow-hidden ${className}`}>
     {children}
   </div>
 );
@@ -208,14 +208,14 @@ export const Card: React.FC<{ children: React.ReactNode; className?: string }> =
 // --- BADGE ---
 export const Badge: React.FC<{ children: React.ReactNode; variant?: 'success' | 'warning' | 'danger' | 'info' | 'neutral' }> = ({ children, variant = 'neutral' }) => {
   const variants = {
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    warning: 'bg-amber-50 text-amber-700 border-amber-100',
-    danger: 'bg-red-50 text-red-700 border-red-100',
-    info: 'bg-blue-50 text-blue-700 border-blue-100',
-    neutral: 'bg-gray-50 text-gray-600 border-gray-200',
+    success: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30',
+    warning: 'bg-amber-500/15 text-amber-200 border-amber-500/30',
+    danger: 'bg-red-500/15 text-red-200 border-red-500/30',
+    info: 'bg-blue-500/15 text-blue-200 border-blue-500/30',
+    neutral: 'bg-slate-800/80 text-slate-200 border-slate-700',
   };
   return (
-    <span className={`px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-tight border ${variants[variant]}`}>
+    <span className={`px-2.5 py-1 rounded-md text-xs font-semibold tracking-tight border ${variants[variant]}`}>
       {children}
     </span>
   );
@@ -226,13 +226,13 @@ export const Table: React.FC<{ headers: string[]; children: React.ReactNode }> =
   <div className="w-full overflow-x-auto">
     <table className="w-full text-left border-collapse min-w-[800px]">
       <thead>
-        <tr className="border-b border-gray-100 bg-gray-50/50">
+        <tr className="border-b border-slate-800/70 bg-slate-900/70">
           {headers.map((h, i) => (
-            <th key={i} className="px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-gray-400 whitespace-nowrap">{h}</th>
+            <th key={i} className="px-6 py-3 text-xs font-semibold tracking-wide text-slate-400 whitespace-nowrap">{h}</th>
           ))}
         </tr>
       </thead>
-      <tbody className="divide-y divide-gray-50">
+      <tbody className="divide-y divide-slate-800/60">
         {children}
       </tbody>
     </table>
@@ -277,19 +277,21 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm transition-opacity duration-150">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none">
       <div 
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        className={`bg-white rounded-2xl shadow-2xl w-full ${sizeClasses[size]} overflow-hidden border border-gray-200 flex flex-col max-h-[90vh] transition-all duration-150 scale-100`}
+        className={`bg-slate-900/95 rounded-2xl shadow-2xl shadow-black/50 w-full ${sizeClasses[size]} overflow-hidden border border-slate-800/80 flex flex-col max-h-[90vh] transition-all duration-200 motion-reduce:transition-none`}
       >
-        <div className="px-8 py-5 border-b border-gray-100 flex items-center justify-between shrink-0 bg-gray-50/30">
-          <h3 className="text-xl font-bold text-gray-900 tracking-tight">{title}</h3>
-          <button onClick={onClose} className="p-2 hover:bg-gray-200 rounded-full transition-colors text-gray-400 hover:text-gray-900"><AppIcon icon={ICONS.X} size={20} strokeWidth={2.5} /></button>
+        <div className="px-8 py-5 border-b border-slate-800 bg-slate-900/70 flex items-center justify-between shrink-0">
+          <h3 className="text-xl font-bold text-slate-100 tracking-tight">{title}</h3>
+          <button onClick={onClose} className="p-2 hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:outline-none">
+            <AppIcon icon={ICONS.X} size={20} strokeWidth={2.5} />
+          </button>
         </div>
-        <div className="p-8 overflow-y-auto min-h-0">{children}</div>
-        {footer && <div className="px-8 py-5 border-t border-gray-100 bg-gray-50 flex justify-end gap-4 shrink-0">{footer}</div>}
+        <div className="p-8 overflow-y-auto min-h-0 bg-slate-900/80">{children}</div>
+        {footer && <div className="px-8 py-5 border-t border-slate-800 bg-slate-900/80 flex justify-end gap-4 shrink-0">{footer}</div>}
       </div>
     </div>
   );
@@ -298,11 +300,11 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
 // --- EMPTY STATE ---
 export const EmptyState: React.FC<{ title: string; description: string; action?: React.ReactNode; icon?: React.ElementType }> = ({ title, description, action, icon: IconComponent }) => (
   <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
-    <div className="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-6 border border-gray-100">
+    <div className="w-20 h-20 bg-slate-900 rounded-2xl flex items-center justify-center text-slate-300 mb-6 border border-slate-800">
       {IconComponent ? <AppIcon icon={IconComponent} size={40} /> : <AppIcon icon={ICONS.Search} size={40} />}
     </div>
-    <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-2">{title}</h3>
-    <p className="text-base text-gray-500 font-medium max-w-lg mb-8 leading-relaxed">{description}</p>
+    <h3 className="text-xl font-bold text-slate-100 tracking-tight mb-2">{title}</h3>
+    <p className="text-base text-slate-500 font-medium max-w-lg mb-8 leading-relaxed">{description}</p>
     {action}
   </div>
 );
@@ -380,7 +382,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({ isOpen, on
       </div>
     }>
       <div className="space-y-6">
-        <div className="relative w-full aspect-square bg-gray-100 rounded-xl overflow-hidden border border-gray-200">
+        <div className="relative w-full aspect-square bg-slate-900 rounded-xl overflow-hidden border border-slate-800">
           <Cropper
             image={image}
             crop={crop}
@@ -392,7 +394,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({ isOpen, on
           />
         </div>
         <div className="space-y-2">
-          <div className="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-widest">
+          <div className="flex justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
             <span>Zoom</span>
             <span>{Math.round(zoom * 100)}%</span>
           </div>
@@ -404,7 +406,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({ isOpen, on
             step={0.1}
             aria-labelledby="Zoom"
             onChange={(e) => setZoom(Number(e.target.value))}
-            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600"
           />
         </div>
       </div>
@@ -435,17 +437,17 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({ label, onFileChange,
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-bold text-gray-600 uppercase tracking-wide">{label}</label>
+      <label className="text-sm font-bold text-slate-300 uppercase tracking-wide">{label}</label>
       <div 
         onClick={() => inputRef.current?.click()}
-        className="relative aspect-[1.58/1] rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 flex flex-col items-center justify-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all overflow-hidden group"
+        className="relative aspect-[1.58/1] rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/70 flex flex-col items-center justify-center cursor-pointer hover:border-blue-500/60 hover:bg-blue-500/5 transition-all overflow-hidden group"
       >
         {preview ? (
           <img src={preview} alt={label} className="w-full h-full object-cover" />
         ) : (
           <>
-            <AppIcon icon={ICONS.Camera} size={32} className="text-gray-300 mb-2" />
-            <span className="text-xs font-bold text-gray-400 uppercase">Click to upload</span>
+            <AppIcon icon={ICONS.Camera} size={32} className="text-slate-300 mb-2" />
+            <span className="text-xs font-bold text-slate-500 uppercase">Click to upload</span>
           </>
         )}
         <input 
@@ -497,10 +499,10 @@ export const MultiImageUpload: React.FC<MultiImageUploadProps> = ({ label, initi
 
   return (
     <div className="space-y-4">
-      <label className="text-sm font-bold text-gray-600 uppercase tracking-wide">{label}</label>
+      <label className="text-sm font-bold text-slate-300 uppercase tracking-wide">{label}</label>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {images.map((img, idx) => (
-          <div key={idx} className="relative aspect-video rounded-xl border border-gray-100 overflow-hidden group">
+          <div key={idx} className="relative aspect-video rounded-xl border border-slate-800 overflow-hidden group">
             <img src={img} alt={`${label} ${idx}`} className="w-full h-full object-cover" />
             <button 
               type="button"
@@ -514,7 +516,7 @@ export const MultiImageUpload: React.FC<MultiImageUploadProps> = ({ label, initi
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="aspect-video rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 flex flex-col items-center justify-center hover:border-blue-500 hover:bg-blue-50 transition-all text-gray-400"
+          className="aspect-video rounded-xl border-2 border-dashed border-slate-800 bg-slate-900/70 flex flex-col items-center justify-center hover:border-blue-500/60 hover:bg-blue-500/5 transition-all text-slate-500"
         >
           <AppIcon icon={ICONS.Plus} size={24} />
           <span className="text-[10px] font-bold uppercase mt-1">Add Photo</span>
@@ -551,7 +553,7 @@ export const FormFooter: React.FC<FormFooterProps> = ({
   maxWidth = "max-w-4xl"
 }) => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 lg:left-72 bg-white/80 backdrop-blur-md border-t border-gray-100 p-4 md:p-6 z-40 no-print">
+    <div className="fixed bottom-0 left-0 right-0 lg:left-72 bg-slate-900/85 backdrop-blur-md border-t border-slate-800 p-4 md:p-6 z-40 no-print">
       <div className={`${maxWidth} mx-auto flex items-center justify-between gap-4`}>
         <Button 
           variant="secondary" 
@@ -654,10 +656,10 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({ label, onFilesChange, 
 
   return (
     <div className="space-y-4">
-      <label className="text-sm font-bold text-gray-600 uppercase tracking-wide">{label}</label>
+      <label className="text-sm font-bold text-slate-300 uppercase tracking-wide">{label}</label>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {files.map((file, idx) => (
-          <div key={idx} className="relative aspect-square rounded-2xl border border-gray-100 overflow-hidden group bg-gray-100">
+          <div key={idx} className="relative aspect-square rounded-2xl border border-slate-800 overflow-hidden group bg-slate-900">
             {file.type === 'image' ? (
               <img src={file.url} alt={file.filename} className="w-full h-full object-cover" />
             ) : (
@@ -682,20 +684,20 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({ label, onFilesChange, 
         ))}
         
         {Object.keys(uploading).length > 0 && Object.entries(uploading).map(([id, prog]) => (
-          <div key={id} className="aspect-square rounded-2xl border border-gray-100 overflow-hidden bg-gray-50 flex flex-col items-center justify-center p-4">
-             <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-2">
+          <div key={id} className="aspect-square rounded-2xl border border-slate-800 overflow-hidden bg-slate-900 flex flex-col items-center justify-center p-4">
+             <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-2">
                 <div className="h-full bg-blue-600 transition-all" style={{ width: `${prog}%` }} />
              </div>
-             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Uploading...</p>
+             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Uploading...</p>
           </div>
         ))}
 
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="aspect-square rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 flex flex-col items-center justify-center hover:border-blue-500 hover:bg-blue-50 transition-all text-gray-400 group"
+          className="aspect-square rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/70 flex flex-col items-center justify-center hover:border-blue-500/60 hover:bg-blue-500/5 transition-all text-slate-500 group"
         >
-          <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm mb-2 text-gray-300 group-hover:text-blue-500 group-hover:scale-110 transition-all">
+          <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center shadow-sm mb-2 text-slate-300 group-hover:text-blue-500 group-hover:scale-110 transition-all">
             <AppIcon icon={ICONS.Plus} size={24} strokeWidth={3} />
           </div>
           <span className="text-[10px] font-black uppercase tracking-widest">Add Media</span>
@@ -709,7 +711,7 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({ label, onFilesChange, 
         accept="image/*,video/*"
         onChange={handleUpload} 
       />
-      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest italic">Supports JPG, PNG, MP4, MOV</p>
+      <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest italic">Supports JPG, PNG, MP4, MOV</p>
     </div>
   );
 };
@@ -741,23 +743,23 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ label, initi
 
   return (
     <div className="space-y-3">
-      <label className="text-sm font-bold text-gray-600 uppercase tracking-wide">{label}</label>
+      <label className="text-sm font-bold text-slate-300 uppercase tracking-wide">{label}</label>
       {url ? (
-        <div className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl shadow-sm animate-in fade-in slide-in-from-top-2">
+        <div className="flex items-center justify-between p-4 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+            <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-200">
               <AppIcon icon={url.startsWith('data:application/pdf') ? ICONS.FileText : ICONS.Camera} size={20} />
             </div>
             <div>
-              <p className="text-sm font-bold text-gray-900 truncate max-w-[150px]">Document Attached</p>
-              <p className="text-[10px] text-gray-400 font-bold uppercase">Ready to save</p>
+              <p className="text-sm font-bold text-slate-100 truncate max-w-[150px]">Document Attached</p>
+              <p className="text-[10px] text-slate-500 font-bold uppercase">Ready to save</p>
             </div>
           </div>
           <div className="flex gap-2">
              <button 
                type="button" 
                onClick={() => window.open(url)}
-               className="p-2 hover:bg-gray-100 rounded-lg text-gray-500 transition-colors"
+               className="p-2 hover:bg-slate-900 rounded-lg text-slate-500 transition-colors"
                title="View document"
              >
                <AppIcon icon={ICONS.Eye} size={18} />
@@ -765,7 +767,7 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ label, initi
              <button 
                type="button" 
                onClick={() => inputRef.current?.click()}
-               className="p-2 hover:bg-gray-100 rounded-lg text-blue-600 transition-colors"
+               className="p-2 hover:bg-slate-900 rounded-lg text-blue-600 transition-colors"
                title="Replace document"
              >
                <AppIcon icon={ICONS.RefreshCcw} size={18} />
@@ -773,7 +775,7 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ label, initi
              <button 
                type="button" 
                onClick={() => { setUrl(undefined); onFileChange(undefined); }}
-               className="p-2 hover:bg-gray-100 rounded-lg text-red-600 transition-colors"
+               className="p-2 hover:bg-slate-900 rounded-lg text-red-600 transition-colors"
                title="Remove document"
              >
                <AppIcon icon={ICONS.Trash} size={18} />
@@ -784,12 +786,12 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ label, initi
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="w-full flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-200 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all group"
+          className="w-full flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-800 rounded-2xl hover:border-blue-500/60 hover:bg-blue-500/5 transition-all group"
         >
-          <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center mb-3 group-hover:bg-blue-100 transition-colors">
-            <AppIcon icon={ICONS.Plus} size={20} className="text-gray-400 group-hover:text-blue-600" />
+          <div className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center mb-3 group-hover:bg-blue-100 transition-colors">
+            <AppIcon icon={ICONS.Plus} size={20} className="text-slate-500 group-hover:text-blue-200" />
           </div>
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-blue-600">Upload {label}</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest group-hover:text-blue-200">Upload {label}</p>
         </button>
       )}
       <input 

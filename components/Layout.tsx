@@ -68,11 +68,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50/50">
+    <div className="flex h-screen overflow-hidden bg-slate-900 text-slate-100">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 z-40 bg-gray-900/20 backdrop-blur-[2px] lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-[2px] lg:hidden transition-opacity"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -80,17 +80,17 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
       {/* Sidebar */}
       <aside 
         className={`
-          fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-gray-200 transform transition-transform duration-200 ease-in-out lg:static lg:translate-x-0
+          fixed inset-y-0 left-0 z-50 w-72 bg-slate-950/90 border-r border-slate-800/60 transform transition-transform duration-200 ease-in-out lg:static lg:translate-x-0
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="h-20 flex items-center px-8 border-b border-gray-100 gap-4">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-sm shadow-blue-200">
+          <div className="h-20 flex items-center px-8 border-b border-slate-800/60 gap-4">
+            <div className="w-10 h-10 bg-blue-600/90 border border-blue-500/30 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
               <AppIcon icon={ICONS.Car} size={22} className="text-white" strokeWidth={2.5} />
             </div>
-            <span className="text-xl font-bold tracking-tight text-gray-900">DriveAdmin</span>
+            <span className="text-xl font-bold tracking-tight text-slate-100">DriveAdmin</span>
           </div>
 
           {/* Navigation */}
@@ -102,14 +102,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
                   key={item.path}
                   to={item.path}
                   className={`
-                    flex items-center gap-4 px-4 py-3 rounded-xl transition-all font-semibold text-[15px]
+                    flex items-center gap-4 px-4 py-3 rounded-xl transition-all font-medium text-[15px]
                     ${isActive 
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-100' 
-                      : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}
+                      ? 'bg-blue-600/90 text-white shadow-md shadow-blue-500/30 border border-blue-500/30' 
+                      : 'text-slate-400 hover:bg-slate-900/70 hover:text-slate-100 border border-transparent'}
                   `}
                   onClick={() => setIsSidebarOpen(false)}
                 >
-                  <span className={isActive ? 'text-white' : 'text-gray-400'}>
+                  <span className={isActive ? 'text-white' : 'text-slate-500'}>
                     {React.cloneElement(item.icon as React.ReactElement, { size: 20, strokeWidth: isActive ? 2.5 : 2 })}
                   </span>
                   {item.label}
@@ -119,18 +119,18 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
           </nav>
 
           {/* Profile Area */}
-          <div className="p-6 border-t border-gray-100">
-            <div className="flex items-center gap-4 px-3 py-3 rounded-2xl bg-gray-50/50">
-              <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden border border-gray-100">
+          <div className="p-6 border-t border-slate-800/60">
+            <div className="flex items-center gap-4 px-3 py-3 rounded-2xl bg-slate-900/80 border border-slate-800/70">
+              <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border border-slate-700">
                 <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="Avatar" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-gray-900 truncate">Admin User</p>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">OPS Manager</p>
+                <p className="text-sm font-bold text-slate-100 truncate">Admin User</p>
+                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">OPS Manager</p>
               </div>
               <button 
                 onClick={handleLogoutClick}
-                className="p-2 text-gray-300 hover:text-red-500 transition-colors"
+                className="p-2 text-slate-300 hover:text-red-400 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:outline-none rounded-lg"
               >
                 <AppIcon icon={ICONS.ExternalLink} size={16} />
               </button>
@@ -142,10 +142,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header */}
-        <header className="h-16 bg-white/80 backdrop-blur-md border-b border-gray-200 flex items-center justify-between px-6 lg:px-8 z-30 no-print sticky top-0">
+        <header className="h-16 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/70 flex items-center justify-between px-6 lg:px-8 z-30 no-print sticky top-0">
           <div className="flex items-center gap-4 flex-1">
             <button 
-              className="p-1.5 -ml-1 text-gray-500 lg:hidden hover:bg-gray-100 rounded-md transition-colors"
+              className="p-1.5 -ml-1 text-slate-300 lg:hidden hover:bg-slate-900 rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:outline-none"
               onClick={() => setIsSidebarOpen(true)}
             >
               <AppIcon icon={ICONS.Menu} size={24} />
@@ -162,11 +162,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
                 ref={refs.setReference}
                 {...getReferenceProps()}
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
-                className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${isNotifOpen ? 'bg-gray-100 text-blue-600' : 'text-gray-500 hover:bg-gray-100'}`}
+                className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${isNotifOpen ? 'bg-slate-900/80 text-blue-400' : 'text-slate-400 hover:bg-slate-900/70'}`}
               >
                 <AppIcon icon={ICONS.Bell} size={20} strokeWidth={2.5} />
                 {unreadCount > 0 && (
-                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-black text-white ring-2 ring-white">
+                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-black text-white ring-2 ring-slate-900">
                     {unreadCount}
                   </span>
                 )}
@@ -181,33 +181,33 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
                       {...getFloatingProps()}
                       className="z-[100] w-80 sm:w-96 animate-in fade-in slide-in-from-top-2 duration-200"
                     >
-                      <Card className="shadow-2xl border-gray-200 overflow-hidden flex flex-col max-h-[500px]">
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white/80 backdrop-blur-md sticky top-0 z-10">
-                          <h3 className="text-base font-black text-gray-900 tracking-tight uppercase">Notifications</h3>
+                      <Card className="shadow-2xl border-slate-800 overflow-hidden flex flex-col max-h-[500px]">
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-10">
+                          <h3 className="text-base font-black text-slate-100 tracking-tight uppercase">Notifications</h3>
                           <button 
                             onClick={markAllRead}
-                            className="text-[11px] font-black text-blue-600 uppercase tracking-widest hover:text-blue-700 transition-colors"
+                            className="text-[11px] font-black text-blue-300 uppercase tracking-widest hover:text-blue-200 transition-colors"
                           >
                             Mark all read
                           </button>
                         </div>
-                        <div className="flex-1 overflow-y-auto custom-scrollbar bg-gray-50/30">
+                        <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-900/60">
                           {notifications.length > 0 ? (
-                            <div className="divide-y divide-gray-100">
+                            <div className="divide-y divide-slate-800">
                               {notifications.map((notif) => (
                                 <button
                                   key={notif.id}
                                   onClick={() => handleNotifClick(notif)}
-                                  className={`w-full flex gap-4 p-5 text-left transition-colors hover:bg-white relative group ${!notif.isRead ? 'bg-blue-50/30' : ''}`}
+                                  className={`w-full flex gap-4 p-5 text-left transition-colors hover:bg-slate-900 relative group ${!notif.isRead ? 'bg-blue-500/10' : ''}`}
                                 >
                                   {!notif.isRead && (
                                     <div className="absolute left-1.5 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-blue-600 rounded-full" />
                                   )}
                                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
-                                    notif.type === 'success' ? 'bg-emerald-50 text-emerald-600' :
-                                    notif.type === 'warning' ? 'bg-amber-50 text-amber-600' :
-                                    notif.type === 'error' ? 'bg-red-50 text-red-600' :
-                                    'bg-blue-50 text-blue-600'
+                                    notif.type === 'success' ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-500/20' :
+                                    notif.type === 'warning' ? 'bg-amber-500/15 text-amber-200 border border-amber-500/20' :
+                                    notif.type === 'error' ? 'bg-red-500/15 text-red-200 border border-red-500/20' :
+                                    'bg-blue-500/15 text-blue-200 border border-blue-500/20'
                                   }`}>
                                     <AppIcon icon={
                                       notif.type === 'success' ? ICONS.CheckCircle2 :
@@ -217,9 +217,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
                                     } size={20} strokeWidth={2.5} />
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-bold text-gray-900 leading-tight mb-0.5">{notif.title}</p>
-                                    <p className="text-xs text-gray-500 leading-relaxed font-medium mb-1.5 line-clamp-2">{notif.description}</p>
-                                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{notif.timestamp}</p>
+                                    <p className="text-sm font-bold text-slate-100 leading-tight mb-0.5">{notif.title}</p>
+                                    <p className="text-xs text-slate-500 leading-relaxed font-medium mb-1.5 line-clamp-2">{notif.description}</p>
+                                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{notif.timestamp}</p>
                                   </div>
                                 </button>
                               ))}
@@ -227,14 +227,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
                           ) : (
                             <div className="py-12 text-center">
                               <AppIcon icon={ICONS.Bell} size={32} className="mx-auto text-gray-200 mb-2" />
-                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">No new notifications</p>
+                              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">No new notifications</p>
                             </div>
                           )}
                         </div>
                         <Link 
                           to="/notifications" 
                           onClick={() => setIsNotifOpen(false)}
-                          className="p-4 text-center border-t border-gray-100 bg-white hover:bg-gray-50 transition-colors text-xs font-black text-gray-400 uppercase tracking-[0.2em]"
+                          className="p-4 text-center border-t border-slate-800 bg-slate-900 hover:bg-slate-900 transition-colors text-xs font-black text-slate-500 uppercase tracking-[0.2em]"
                         >
                           View all history
                         </Link>
@@ -245,7 +245,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onLogout }) => {
               )}
             </div>
 
-            <div className="h-6 w-px bg-gray-200 mx-1 hidden sm:block"></div>
+            <div className="h-6 w-px bg-slate-800 mx-1 hidden sm:block"></div>
             <Button size="sm" onClick={() => navigate('/bookings/new')} className="font-bold">
               <AppIcon icon={ICONS.Plus} size={16} strokeWidth={3} />
               <span className="hidden lg:inline ml-0.5">Booking</span>

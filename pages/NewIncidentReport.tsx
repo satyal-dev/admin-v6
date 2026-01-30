@@ -162,7 +162,7 @@ const NewIncidentReport: React.FC = () => {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-10 pb-24">
         {/* Section 1: Basics */}
         <section className="space-y-6">
-          <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+          <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
             1. Core Context
           </h3>
@@ -178,10 +178,10 @@ const NewIncidentReport: React.FC = () => {
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">Incident Type</label>
+                <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">Incident Type</label>
                 <select 
                   {...register('type', { required: true })}
-                  className="flex h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-base focus:ring-2 focus:ring-blue-500/30 transition-all outline-none"
+                  className="flex h-11 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 text-base focus:ring-2 focus:ring-blue-500/30 transition-all outline-none"
                 >
                   <option value="Accident">Accident</option>
                   <option value="Damage">Damage</option>
@@ -193,10 +193,10 @@ const NewIncidentReport: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">Severity Level</label>
+                <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">Severity Level</label>
                 <select 
                   {...register('severity', { required: true })}
-                  className="flex h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-base focus:ring-2 focus:ring-blue-500/30 transition-all outline-none"
+                  className="flex h-11 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 text-base focus:ring-2 focus:ring-blue-500/30 transition-all outline-none"
                 >
                   <option value="Low">Low (Cosmetic/Minor)</option>
                   <option value="Medium">Medium (Requires attention)</option>
@@ -231,12 +231,12 @@ const NewIncidentReport: React.FC = () => {
 
         {/* Section 2: Entity Links */}
         <section className="space-y-6">
-          <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+          <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
             2. Relationship Links
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-             <Card className="p-6 md:col-span-2 bg-slate-50 border-gray-200">
+             <Card className="p-6 md:col-span-2 bg-slate-900 border-slate-800">
                 <Autocomplete 
                   label="Select Agreement (Recommended)"
                   placeholder="Linking an agreement autofills Hirer & Vehicle..."
@@ -268,13 +268,13 @@ const NewIncidentReport: React.FC = () => {
                 value={selectedVehicle?.id}
               />
               {selectedVehicle && (
-                <div className="mt-4 p-4 bg-white rounded-xl border border-gray-100 flex items-center gap-4 animate-in fade-in slide-in-from-top-2">
+                <div className="mt-4 p-4 bg-slate-900 rounded-xl border border-slate-800 flex items-center gap-4 animate-in fade-in slide-in-from-top-2">
                   <div className="w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center shadow-sm text-white">
                     <AppIcon icon={ICONS.Car} size={20} />
                   </div>
                   <div>
-                    <p className="text-sm font-black text-gray-900">{selectedVehicle.registration}</p>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">{selectedVehicle.make} {selectedVehicle.model}</p>
+                    <p className="text-sm font-black text-slate-100">{selectedVehicle.registration}</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">{selectedVehicle.make} {selectedVehicle.model}</p>
                   </div>
                   <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setSelectedVehicle(null)}>Change</Button>
                 </div>
@@ -298,13 +298,13 @@ const NewIncidentReport: React.FC = () => {
                 value={selectedCustomer?.id}
               />
               {selectedCustomer && (
-                <div className="mt-4 p-4 bg-white rounded-xl border border-gray-100 flex items-center gap-4 animate-in fade-in slide-in-from-top-2">
+                <div className="mt-4 p-4 bg-slate-900 rounded-xl border border-slate-800 flex items-center gap-4 animate-in fade-in slide-in-from-top-2">
                   <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm text-white">
                     <AppIcon icon={ICONS.Users} size={20} />
                   </div>
                   <div>
-                    <p className="text-sm font-black text-gray-900">{selectedCustomer.name}</p>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">{selectedCustomer.email}</p>
+                    <p className="text-sm font-black text-slate-100">{selectedCustomer.name}</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">{selectedCustomer.email}</p>
                   </div>
                   <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setSelectedCustomer(null)}>Change</Button>
                 </div>
@@ -315,15 +315,15 @@ const NewIncidentReport: React.FC = () => {
 
         {/* Section 3: Smart Incident Details */}
         <section className="space-y-6">
-          <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+          <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
             3. Detailed Description
           </h3>
           <Card className="p-8 space-y-8">
             <div className="space-y-2">
-              <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">Narrative / Statement</label>
+              <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">Narrative / Statement</label>
               <textarea 
-                className="w-full min-h-[160px] rounded-xl border border-gray-200 p-5 text-base focus:ring-2 focus:ring-blue-500/30 outline-none transition-all resize-none"
+                className="w-full min-h-[160px] rounded-xl border border-slate-800 p-5 text-base focus:ring-2 focus:ring-blue-500/30 outline-none transition-all resize-none"
                 placeholder="Provide a chronological description of events..."
                 {...register('description', { required: 'Description is required' })}
               />
@@ -331,9 +331,9 @@ const NewIncidentReport: React.FC = () => {
             </div>
 
             {(watchType === 'Accident' || watchType === 'Damage') && (
-              <div className="space-y-6 pt-6 border-t border-gray-100 animate-in fade-in duration-300">
+              <div className="space-y-6 pt-6 border-t border-slate-800 animate-in fade-in duration-300">
                 <div className="space-y-4">
-                  <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">Affected Areas</label>
+                  <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">Affected Areas</label>
                   <div className="flex flex-wrap gap-2">
                     {DAMAGE_AREAS.map(area => (
                       <label key={area} className="group cursor-pointer">
@@ -343,7 +343,7 @@ const NewIncidentReport: React.FC = () => {
                           {...register('damageAreas')}
                           className="sr-only peer" 
                         />
-                        <div className="px-4 py-2 rounded-xl border-2 border-gray-100 bg-gray-50 text-xs font-bold uppercase tracking-wide text-gray-400 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-600 transition-all">
+                        <div className="px-4 py-2 rounded-xl border-2 border-slate-800 bg-slate-900 text-xs font-bold uppercase tracking-wide text-slate-500 peer-checked:border-blue-500/60 peer-checked:bg-blue-500/10 peer-checked:text-blue-200 transition-all">
                           {area}
                         </div>
                       </label>
@@ -355,17 +355,17 @@ const NewIncidentReport: React.FC = () => {
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <div className="relative">
                         <input type="checkbox" {...register('isDrivable')} className="sr-only peer" />
-                        <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                        <div className="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-900 after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
                     </div>
-                    <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Vehicle is Drivable</span>
+                    <span className="text-sm font-bold text-slate-200 uppercase tracking-wide">Vehicle is Drivable</span>
                   </label>
 
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <div className="relative">
                         <input type="checkbox" {...register('isOtherDriverFaulty')} className="sr-only peer" />
-                        <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-red-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                        <div className="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-red-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-900 after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
                     </div>
-                    <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Other Driver at Fault?</span>
+                    <span className="text-sm font-bold text-slate-200 uppercase tracking-wide">Other Driver at Fault?</span>
                   </label>
                 </div>
               </div>
@@ -373,8 +373,8 @@ const NewIncidentReport: React.FC = () => {
 
             {/* Conditional Third Party Fault Information */}
             {watchOtherFaulty && (
-              <div className="pt-6 border-t border-gray-100 animate-in fade-in duration-500 space-y-8">
-                <div className="bg-red-50/50 p-6 rounded-2xl border border-red-100">
+              <div className="pt-6 border-t border-slate-800 animate-in fade-in duration-500 space-y-8">
+                <div className="bg-red-500/10 p-6 rounded-2xl border border-red-500/25">
                   <h4 className="text-sm font-black text-red-600 uppercase tracking-widest mb-6">Third Party Driver Information</h4>
                   <div className="grid grid-cols-1 gap-8">
                     <Input 
@@ -406,7 +406,7 @@ const NewIncidentReport: React.FC = () => {
             )}
 
             {watchType === 'Theft' && (
-              <div className="pt-6 border-t border-gray-100 animate-in fade-in duration-300">
+              <div className="pt-6 border-t border-slate-800 animate-in fade-in duration-300">
                 <Input 
                   label="Police Report Number" 
                   placeholder="e.g. NSWP-882192-X" 
@@ -416,7 +416,7 @@ const NewIncidentReport: React.FC = () => {
             )}
 
             {watchType === 'Toll' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-100 animate-in fade-in duration-300">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-800 animate-in fade-in duration-300">
                 <Input label="Toll Provider" placeholder="e.g. Linkt / E-Toll" {...register('tollProvider')} />
                 <Input label="Trip Date/Time" type="datetime-local" {...register('tripDateTime')} />
               </div>
@@ -426,7 +426,7 @@ const NewIncidentReport: React.FC = () => {
 
         {/* Section 4: Evidence */}
         <section className="space-y-6">
-          <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+          <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
             4. Fleet Asset Evidence
           </h3>
@@ -440,15 +440,15 @@ const NewIncidentReport: React.FC = () => {
 
         {/* Section 5: Admin Notes */}
         <section className="space-y-6">
-          <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+          <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
             5. Internal Administration
           </h3>
           <Card className="p-8 space-y-6">
              <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-600 ml-0.5 uppercase tracking-wide">Admin Investigation Notes</label>
+                <label className="text-sm font-bold text-slate-300 ml-0.5 uppercase tracking-wide">Admin Investigation Notes</label>
                 <textarea 
-                  className="w-full min-h-[100px] rounded-xl border border-gray-200 p-5 text-sm font-medium focus:ring-2 focus:ring-slate-900 outline-none transition-all resize-none bg-slate-50/50"
+                  className="w-full min-h-[100px] rounded-xl border border-slate-800 p-5 text-sm font-medium focus:ring-2 focus:ring-slate-900 outline-none transition-all resize-none bg-slate-900/50"
                   placeholder="Internal comments regarding the investigation..."
                   {...register('adminNotes')}
                 />
@@ -457,13 +457,13 @@ const NewIncidentReport: React.FC = () => {
                 label="Repair Cost Estimate (AUD)" 
                 type="number" 
                 placeholder="0.00"
-                icon={<span className="text-gray-400 font-bold">$</span>}
+                icon={<span className="text-slate-500 font-bold">$</span>}
                 {...register('costEstimate')}
               />
           </Card>
         </section>
 
-        <div className="flex justify-end gap-4 pt-10 border-t border-gray-100">
+        <div className="flex justify-end gap-4 pt-10 border-t border-slate-800">
           <Button variant="ghost" type="button" onClick={() => navigate('/incident-reports')}>Cancel</Button>
           <Button type="submit" isLoading={isSaving} size="lg" className="px-12">Submit Incident Record</Button>
         </div>

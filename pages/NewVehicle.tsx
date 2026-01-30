@@ -52,16 +52,16 @@ const StepHeader: React.FC<{ currentStep: number; totalSteps: number; title: str
   <div className="space-y-5 mb-10">
     <div className="flex items-center justify-between">
       <div>
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Step {currentStep} of {totalSteps}</p>
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{title}</h2>
+        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-1">Step {currentStep} of {totalSteps}</p>
+        <h2 className="text-2xl font-bold text-slate-100 tracking-tight">{title}</h2>
       </div>
       <div className="hidden sm:flex gap-2">
         {STEPS.map((s) => (
-          <div key={s.id} className={`w-2 h-2 rounded-full transition-all duration-300 ${s.id <= currentStep ? 'bg-slate-900 scale-125' : 'bg-slate-200'}`} />
+          <div key={s.id} className={`w-2 h-2 rounded-full transition-all duration-300 ${s.id <= currentStep ? 'bg-slate-900 scale-125' : 'bg-slate-800'}`} />
         ))}
       </div>
     </div>
-    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+    <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
       <div className="h-full bg-slate-900 transition-all duration-500 ease-out" style={{ width: `${(currentStep / totalSteps) * 100}%` }} />
     </div>
   </div>
@@ -71,10 +71,10 @@ const SelectField: React.FC<{ label: string; name: string; options: string[]; re
   const { register, formState: { errors } } = useFormContext();
   return (
     <div className="space-y-2 text-left">
-      <label className="text-[15px] font-bold text-slate-600 uppercase tracking-wide ml-0.5">{label}</label>
+      <label className="text-[15px] font-bold text-slate-300 uppercase tracking-wide ml-0.5">{label}</label>
       <select 
         {...register(name, { required: required ? `${label} is required` : false })}
-        className={`flex h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all ${errors[name] ? 'border-red-500' : ''}`}
+        className={`flex h-12 w-full rounded-xl border border-slate-800 bg-slate-900 px-4 text-base focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all ${errors[name] ? 'border-red-500' : ''}`}
       >
         <option value="">Select {label}</option>
         {options.map(opt => (
@@ -164,9 +164,9 @@ const StepInsurance = () => {
           />
         )}
       />
-      <div className="p-8 bg-blue-50 border border-blue-100 rounded-3xl flex items-center gap-5">
-        <AppIcon icon={ICONS.ShieldCheck} className="text-blue-400 shrink-0" size={32} />
-        <p className="text-sm font-medium text-blue-600 leading-relaxed">Ensure policy covers rideshare and hire usage for maximum protection.</p>
+      <div className="p-8 bg-blue-500/10 border border-blue-500/25 rounded-3xl flex items-center gap-5">
+        <AppIcon icon={ICONS.ShieldCheck} className="text-blue-200 shrink-0" size={32} />
+        <p className="text-sm font-medium text-blue-100 leading-relaxed">Ensure policy covers rideshare and hire usage for maximum protection.</p>
       </div>
     </div>
   );
@@ -179,8 +179,8 @@ const StepPricing = () => {
       <Input label="Daily Rate ($)" type="number" {...register('dailyRate', { required: 'Daily rate is required', min: 0 })} error={errors.dailyRate?.message} />
       <Input label="Security Deposit ($)" type="number" {...register('securityDeposit', { min: 0 })} />
       <SelectField label="Availability Status" name="status" options={['Available', 'Maintenance']} required />
-      <div className="p-8 bg-slate-50 border border-slate-100 rounded-3xl flex items-center gap-5 h-fit self-end">
-        <AppIcon icon={ICONS.ShieldCheck} className="text-slate-400 shrink-0" size={32} />
+      <div className="p-8 bg-slate-900 border border-slate-800 rounded-3xl flex items-center gap-5 h-fit self-end">
+        <AppIcon icon={ICONS.ShieldCheck} className="text-slate-500 shrink-0" size={32} />
         <p className="text-sm font-medium text-slate-500 leading-relaxed">Ensure the security deposit covers standard insurance excess and potential toll charges.</p>
       </div>
     </div>
@@ -193,14 +193,14 @@ const VehicleConditionStep = () => {
   return (
     <div className="space-y-8 text-left">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-black text-slate-400 uppercase tracking-widest italic">Physical State Audit</p>
+        <p className="text-xs font-black text-slate-500 uppercase tracking-widest italic">Physical State Audit</p>
         <Button type="button" variant="secondary" size="sm" onClick={() => append({ partName: '', condition: '' })} icon={<AppIcon icon={ICONS.Plus} size={16} />}>Log Component</Button>
       </div>
       {fields.length === 0 ? (
-        <div className="py-24 bg-slate-50/50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center text-slate-400 gap-4">
+        <div className="py-24 bg-slate-900/50 border-2 border-dashed border-slate-800 rounded-2xl flex flex-col items-center justify-center text-slate-500 gap-4">
           <AppIcon icon={ICONS.ClipboardCheck} size={48} className="opacity-20" />
           <div className="text-center">
-            <p className="text-lg font-bold text-slate-900">No condition items logged</p>
+            <p className="text-lg font-bold text-slate-100">No condition items logged</p>
             <p className="text-sm max-w-xs font-medium">Log major components (bumpers, rims, interior) for liability protection.</p>
           </div>
           <Button type="button" variant="ghost" onClick={() => append({ partName: '', condition: '' })} className="mt-4">Start Logging</Button>
@@ -208,12 +208,12 @@ const VehicleConditionStep = () => {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {fields.map((field, index) => (
-            <Card key={field.id} className="p-8 border-slate-100 relative group animate-in fade-in slide-in-from-top-2 duration-300">
+            <Card key={field.id} className="p-8 border-slate-800 relative group animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <Input label="Part Name" placeholder="e.g. Front Bumper" {...register(`conditions.${index}.partName` as const, { required: 'Required' })} error={errors.conditions?.[index]?.partName?.message} />
                 <Input label="Condition" placeholder="e.g. New / Factory" {...register(`conditions.${index}.condition` as const, { required: 'Required' })} error={errors.conditions?.[index]?.condition?.message} />
               </div>
-              <button type="button" onClick={() => remove(index)} className="absolute -top-3 -right-3 p-2 bg-white border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-100 rounded-xl shadow-lg transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"><AppIcon icon={ICONS.Trash} size={16} /></button>
+              <button type="button" onClick={() => remove(index)} className="absolute -top-3 -right-3 p-2 bg-slate-900 border border-slate-800 text-slate-500 hover:text-red-600 hover:border-red-100 rounded-xl shadow-lg transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"><AppIcon icon={ICONS.Trash} size={16} /></button>
             </Card>
           ))}
         </div>
@@ -230,7 +230,7 @@ const StepReview = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="space-y-10">
           <div>
-            <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.25em] mb-6 border-b border-slate-100 pb-2">Technical Specs</h4>
+            <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.25em] mb-6 border-b border-slate-800 pb-2">Technical Specs</h4>
             <div className="space-y-5">
               {[
                 { l: 'Identity', v: `${data.year} ${data.make} ${data.model}` },
@@ -240,16 +240,16 @@ const StepReview = () => {
                 { l: 'Base Rate', v: `$${data.dailyRate} / Day` },
                 { l: 'Current Odo', v: `${(data.odometer || 0).toLocaleString()} KM` }
               ].map((item, i) => (
-                <div key={i} className="flex justify-between items-center py-1 border-b border-slate-50 last:border-0">
+                <div key={i} className="flex justify-between items-center py-1 border-b border-slate-800 last:border-0">
                   <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">{item.l}</span>
-                  <span className="text-base font-black text-slate-900">{item.v}</span>
+                  <span className="text-base font-black text-slate-100">{item.v}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="p-8 bg-slate-50/50 text-slate-900 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+          <div className="p-8 bg-slate-900/50 text-slate-100 rounded-2xl border border-slate-800 shadow-sm relative overflow-hidden">
              <div className="relative z-10">
-                <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mb-3 flex items-center gap-2">Onboarding Target</h4>
+                <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-3 flex items-center gap-2">Onboarding Target</h4>
                 <p className="text-3xl font-black">{data.status}</p>
                 <p className="text-sm text-slate-500 mt-1 font-bold">{data.transmission} • {data.fuelType}</p>
              </div>
@@ -257,23 +257,23 @@ const StepReview = () => {
           </div>
         </div>
         <div className="space-y-10">
-          <Card className="p-8 bg-slate-50/50 border-slate-100">
-             <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mb-6">Condition Log Summary</h4>
+          <Card className="p-8 bg-slate-900/50 border-slate-800">
+             <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-6">Condition Log Summary</h4>
              {data.conditions.length > 0 ? (
                <div className="space-y-4">
                  {data.conditions.map((c, i) => (
                    <div key={i} className="flex justify-between gap-6 text-sm font-bold">
-                     <span className="text-slate-900 truncate shrink-0">{c.partName}:</span>
+                     <span className="text-slate-100 truncate shrink-0">{c.partName}:</span>
                      <span className="text-slate-500 text-right">{c.condition}</span>
                    </div>
                  ))}
                </div>
-             ) : <p className="text-sm text-slate-400 font-medium italic">No components logged in the condition audit.</p>}
+             ) : <p className="text-sm text-slate-500 font-medium italic">No components logged in the condition audit.</p>}
           </Card>
-          <label className="flex items-start gap-5 p-8 bg-white border-2 border-slate-100 rounded-2xl cursor-pointer hover:border-slate-900/10 transition-all group">
-            <input type="checkbox" {...register('confirmAccuracy', { required: 'Required' })} className="w-6 h-6 rounded-lg border-slate-300 text-slate-900 focus:ring-slate-900 mt-0.5 outline-none" />
+          <label className="flex items-start gap-5 p-8 bg-slate-900 border-2 border-slate-800 rounded-2xl cursor-pointer hover:border-slate-900/10 transition-all group">
+            <input type="checkbox" {...register('confirmAccuracy', { required: 'Required' })} className="w-6 h-6 rounded-lg border-slate-700 text-slate-100 focus:ring-slate-900 mt-0.5 outline-none" />
             <div className="flex-1">
-              <p className="text-lg font-black text-slate-900">Data Integrity Verified</p>
+              <p className="text-lg font-black text-slate-100">Data Integrity Verified</p>
               <p className="text-sm text-slate-500 font-medium leading-relaxed mt-1">I certify that all asset identifiers, registration docs, and condition logs are accurate for the primary fleet record.</p>
               {errors.confirmAccuracy && <p className="text-xs text-red-600 font-black mt-3 uppercase tracking-widest flex items-center gap-1.5"><AppIcon icon={ICONS.AlertCircle} size={12}/> Verification Mandatory</p>}
             </div>
@@ -333,7 +333,7 @@ const NewVehicle: React.FC = () => {
   return (
     <PageContainer variant="form">
       <PageHeader title="Add Fleet Asset" description="Onboard new inventory with technical logs." backAction={() => navigate('/vehicles')} />
-      <Card className="p-8 sm:p-12 mb-32 border-slate-200 shadow-xl shadow-slate-200/40">
+      <Card className="p-8 sm:p-12 mb-32 border-slate-800 shadow-xl shadow-slate-200/40">
         <FormProvider {...methods}>
           <form className="space-y-12">
             <StepHeader currentStep={currentStep} totalSteps={STEPS.length} title={STEPS[currentStep - 1].title} />

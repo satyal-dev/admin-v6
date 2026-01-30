@@ -21,19 +21,19 @@ const StepHeader: React.FC<{ currentStep: number; totalSteps: number; title: str
   <div className="space-y-5 mb-10">
     <div className="flex items-center justify-between">
       <div className="space-y-1">
-        <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Step {currentStep} of {totalSteps}</p>
-        <h2 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h2>
+        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Step {currentStep} of {totalSteps}</p>
+        <h2 className="text-2xl font-bold text-slate-100 tracking-tight">{title}</h2>
       </div>
       <div className="hidden sm:flex gap-2">
         {STEPS.map((s) => (
           <div 
             key={s.id} 
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${s.id <= currentStep ? 'bg-gray-900 scale-125' : 'bg-gray-200'}`}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${s.id <= currentStep ? 'bg-gray-900 scale-125' : 'bg-slate-800'}`}
           />
         ))}
       </div>
     </div>
-    <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+    <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
       <div 
         className="h-full bg-gray-900 transition-all duration-500"
         style={{ width: `${(currentStep / totalSteps) * 100}%` }}
@@ -109,29 +109,29 @@ const StepParties = () => {
           }}
         />
       ) : (
-        <Card className="p-8 border-gray-100 bg-gray-50/30 text-left">
+        <Card className="p-8 border-slate-800 bg-slate-900/30 text-left">
           <div className="flex justify-between items-start mb-8">
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-2xl bg-gray-900 flex items-center justify-center text-white font-black text-xl shadow-lg">
                 {customerName?.[0]}
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-900 tracking-tight leading-none">{customerName}</h4>
-                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-2 leading-none">Record: {customerId}</p>
+                <h4 className="text-xl font-bold text-slate-100 tracking-tight leading-none">{customerName}</h4>
+                <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mt-2 leading-none">Record: {customerId}</p>
               </div>
             </div>
             <Button variant="secondary" size="sm" onClick={() => setValue('customerId', '')} icon={<AppIcon icon={ICONS.X} size={14} strokeWidth={3} />}>Clear Hirer</Button>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-gray-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-800">
             <div>
-              <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Verified Channels</p>
-              <p className="text-base font-bold text-gray-900">{customerEmail}</p>
-              <p className="text-base font-bold text-gray-600 mt-1">{customerMobile}</p>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Verified Channels</p>
+              <p className="text-base font-bold text-slate-100">{customerEmail}</p>
+              <p className="text-base font-bold text-slate-300 mt-1">{customerMobile}</p>
             </div>
             <div>
-              <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Regulatory Check</p>
-              <p className="text-sm font-bold text-gray-700 uppercase">Licence: <span className="font-mono text-gray-900">{customerLicenseNo}</span></p>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Regulatory Check</p>
+              <p className="text-sm font-bold text-slate-200 uppercase">Licence: <span className="font-mono text-slate-100">{customerLicenseNo}</span></p>
               <p className="text-[11px] font-bold text-emerald-600 uppercase tracking-widest mt-2 flex items-center gap-1.5">
                  <AppIcon icon={ICONS.CheckCircle2} size={12} />
                  ID Verification Physical Sighted
@@ -182,24 +182,24 @@ const StepAllocation = () => {
           }}
         />
       ) : (
-        <Card className="p-8 border-gray-100 bg-gray-50/30 text-left">
+        <Card className="p-8 border-slate-800 bg-slate-900/30 text-left">
           <div className="flex justify-between items-start mb-8">
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-2xl bg-slate-900 flex items-center justify-center text-white shadow-lg">
                 <AppIcon icon={ICONS.Car} size={28} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-900 tracking-tight leading-none">{carModel}</h4>
-                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-2 leading-none">Registration: {carRegistration}</p>
+                <h4 className="text-xl font-bold text-slate-100 tracking-tight leading-none">{carModel}</h4>
+                <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mt-2 leading-none">Registration: {carRegistration}</p>
               </div>
             </div>
             <Button variant="secondary" size="sm" onClick={() => setValue('vehicleId', '')} icon={<AppIcon icon={ICONS.X} size={14} strokeWidth={3} />}>Change Asset</Button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-gray-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-800">
              <Input label="Current Odometer (KM)" type="number" {...register('carOdometer', { required: true })} />
-             <div className="p-4 bg-white rounded-2xl border border-gray-200 flex items-center gap-3">
+             <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 flex items-center gap-3">
                 <AppIcon icon={ICONS.ShieldCheck} size={20} className="text-emerald-500" />
-                <p className="text-sm font-bold text-gray-700">Insurance Active & Valid</p>
+                <p className="text-sm font-bold text-slate-200">Insurance Active & Valid</p>
              </div>
           </div>
         </Card>
@@ -218,31 +218,31 @@ const StepAudit = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       <div className="flex items-center justify-between px-1">
-        <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Mandatory Physical Condition Log</p>
+        <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Mandatory Physical Condition Log</p>
         <Button type="button" variant="secondary" size="sm" onClick={() => append({ partName: '', condition: '' })} icon={<AppIcon icon={ICONS.Plus} size={14} strokeWidth={3} />}>Log Item</Button>
       </div>
       
       {fields.length > 0 ? (
         <div className="space-y-4 text-left">
           {fields.map((field, index) => (
-            <div key={field.id} className="flex gap-4 items-end bg-gray-50/50 p-6 rounded-2xl border border-gray-100 animate-in slide-in-from-top-2">
+            <div key={field.id} className="flex gap-4 items-end bg-slate-900/50 p-6 rounded-2xl border border-slate-800 animate-in slide-in-from-top-2">
               <div className="flex-1">
                  <Input label="Component" placeholder="e.g. Front Bumper" {...register(`conditions.${index}.partName` as const, { required: true })} />
               </div>
               <div className="flex-1">
                  <Input label="Condition" placeholder="e.g. Clean" {...register(`conditions.${index}.condition` as const, { required: true })} />
               </div>
-              <Button type="button" variant="ghost" className="h-11 px-3 text-red-500 hover:bg-red-50" onClick={() => remove(index)}>
+              <Button type="button" variant="ghost" className="h-11 px-3 text-red-300 hover:bg-red-500/10" onClick={() => remove(index)}>
                 <AppIcon icon={ICONS.Trash} size={20} />
               </Button>
             </div>
           ))}
         </div>
       ) : (
-        <div className="py-20 text-center border-2 border-dashed border-gray-200 rounded-[2.5rem] bg-gray-50/30">
-           <AppIcon icon={ICONS.ClipboardCheck} size={48} className="text-gray-200 mx-auto mb-4 opacity-50" />
-           <p className="text-base font-bold text-gray-400 uppercase tracking-widest">No audit items logged</p>
-           <p className="text-sm text-gray-400 mt-1">Add items to record the current state of the vehicle.</p>
+        <div className="py-20 text-center border-2 border-dashed border-slate-800 rounded-[2.5rem] bg-slate-900/40">
+           <AppIcon icon={ICONS.ClipboardCheck} size={48} className="text-slate-200 mx-auto mb-4 opacity-60" />
+           <p className="text-base font-bold text-slate-400 uppercase tracking-widest">No audit items logged</p>
+           <p className="text-sm text-slate-500 mt-1">Add items to record the current state of the vehicle.</p>
         </div>
       )}
     </div>
@@ -254,9 +254,9 @@ const StepReview = () => {
   const data = watch();
 
   const SummaryItem = ({ label, value }: { label: string; value: string | number | undefined }) => (
-    <div className="flex justify-between items-center py-4 border-b border-gray-50 last:border-0">
-      <span className="text-[13px] font-bold text-gray-600 uppercase tracking-wide">{label}</span>
-      <span className="text-base font-bold text-gray-900">{value || '-'}</span>
+    <div className="flex justify-between items-center py-4 border-b border-slate-800 last:border-0">
+      <span className="text-[13px] font-bold text-slate-300 uppercase tracking-wide">{label}</span>
+      <span className="text-base font-bold text-slate-100">{value || '-'}</span>
     </div>
   );
 
@@ -265,11 +265,11 @@ const StepReview = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="space-y-10">
           <section>
-            <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 px-1">Hirer Verification</h4>
-            <Card className="p-6 bg-gray-50/50 border-gray-100">
+            <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 px-1">Hirer Verification</h4>
+            <Card className="p-6 bg-slate-900/50 border-slate-800">
               <div className="space-y-1 mb-6">
-                <p className="text-2xl font-black text-gray-900 tracking-tight">{data.customerName}</p>
-                <p className="text-sm font-semibold text-gray-500">{data.customerEmail}</p>
+                <p className="text-2xl font-black text-slate-100 tracking-tight">{data.customerName}</p>
+                <p className="text-sm font-semibold text-slate-500">{data.customerEmail}</p>
               </div>
               <SummaryItem label="Mobile" value={data.customerMobile} />
               <SummaryItem label="License" value={data.customerLicenseNo} />
@@ -277,10 +277,10 @@ const StepReview = () => {
           </section>
 
           <section>
-            <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 px-1">Asset Allocation</h4>
-            <Card className="p-6 bg-gray-50/50 border-gray-100">
+            <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 px-1">Asset Allocation</h4>
+            <Card className="p-6 bg-slate-900/50 border-slate-800">
               <div className="space-y-1 mb-6">
-                <p className="text-2xl font-black text-gray-900 tracking-tight">{data.carModel}</p>
+                <p className="text-2xl font-black text-slate-100 tracking-tight">{data.carModel}</p>
                 <div className="flex gap-2 mt-1">
                   <Badge variant="neutral">{data.carRegistration}</Badge>
                   <Badge variant="neutral">{data.carYear}</Badge>
@@ -294,9 +294,9 @@ const StepReview = () => {
 
         <div className="space-y-10">
           <section>
-            <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 px-1">Execution Terms</h4>
+            <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 px-1">Execution Terms</h4>
             <div className="grid grid-cols-1 gap-4">
-              <div className="p-6 bg-gray-900 text-white rounded-2xl shadow-xl">
+              <div className="p-6 bg-slate-900/80 text-white rounded-2xl shadow-xl border border-slate-800">
                 <p className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-1">Weekly Hire Fee</p>
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-black tracking-tighter">${data.weeklyFee?.toLocaleString()}</span>
@@ -304,39 +304,39 @@ const StepReview = () => {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-6 bg-white border border-gray-200 rounded-2xl">
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Security Bond</p>
-                  <p className="text-2xl font-black text-gray-900 tracking-tighter">${data.bond?.toLocaleString()}</p>
+                <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl">
+                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Security Bond</p>
+                  <p className="text-2xl font-black text-slate-100 tracking-tighter">${data.bond?.toLocaleString()}</p>
                 </div>
-                <div className="p-6 bg-white border border-gray-200 rounded-2xl">
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Standard Excess</p>
-                  <p className="text-2xl font-black text-gray-900 tracking-tighter">${data.insuranceExcess?.toLocaleString()}</p>
+                <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl">
+                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Standard Excess</p>
+                  <p className="text-2xl font-black text-slate-100 tracking-tighter">${data.insuranceExcess?.toLocaleString()}</p>
                 </div>
               </div>
             </div>
           </section>
 
           <section>
-            <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 px-1">Schedule</h4>
-            <Card className="p-6 bg-gray-50/50 border-gray-100">
+            <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 px-1">Schedule</h4>
+            <Card className="p-6 bg-slate-900/50 border-slate-800">
               <div className="flex items-center gap-4 py-2">
                 <div className="flex-1">
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Commences</p>
-                  <p className="text-lg font-bold text-gray-900">{data.startDate}</p>
+                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Commences</p>
+                  <p className="text-lg font-bold text-slate-100">{data.startDate}</p>
                 </div>
-                <AppIcon icon={ICONS.ChevronRight} size={20} className="text-gray-300" />
+                <AppIcon icon={ICONS.ChevronRight} size={20} className="text-slate-300" />
                 <div className="flex-1 text-right">
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Concludes</p>
-                  <p className="text-lg font-bold text-gray-900">{data.endDate || 'Ongoing'}</p>
+                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Concludes</p>
+                  <p className="text-lg font-bold text-slate-100">{data.endDate || 'Ongoing'}</p>
                 </div>
               </div>
             </Card>
           </section>
 
-          <div className="p-8 text-center bg-emerald-50 rounded-3xl border-2 border-dashed border-emerald-100">
-             <AppIcon icon={ICONS.ShieldCheck} size={40} className="text-emerald-500 mx-auto mb-3" />
-             <h4 className="text-base font-bold text-emerald-900 tracking-tight mb-1">Agreement Ready for Execution</h4>
-             <p className="text-xs text-emerald-700 font-medium leading-relaxed max-w-[240px] mx-auto uppercase tracking-wide">Legally verified & data compliant</p>
+          <div className="p-8 text-center bg-emerald-500/10 rounded-3xl border-2 border-dashed border-emerald-500/25">
+             <AppIcon icon={ICONS.ShieldCheck} size={40} className="text-emerald-300 mx-auto mb-3" />
+             <h4 className="text-base font-bold text-emerald-200 tracking-tight mb-1">Agreement Ready for Execution</h4>
+             <p className="text-xs text-emerald-200/80 font-medium leading-relaxed max-w-[240px] mx-auto uppercase tracking-wide">Legally verified & data compliant</p>
           </div>
         </div>
       </div>
@@ -399,8 +399,8 @@ const NewBooking: React.FC = () => {
           <div className="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-inner">
             <AppIcon icon={ICONS.CheckCircle2} size={48} />
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 tracking-tight mb-3">Lease Executed</h2>
-          <p className="text-lg text-gray-500 font-medium mb-12 max-w-md mx-auto leading-relaxed">Agreement <span className="text-gray-900 font-bold">{submittedId}</span> has been formally registered. You can now issue the keys.</p>
+          <h2 className="text-4xl font-bold text-slate-100 tracking-tight mb-3">Lease Executed</h2>
+          <p className="text-lg text-slate-500 font-medium mb-12 max-w-md mx-auto leading-relaxed">Agreement <span className="text-slate-100 font-bold">{submittedId}</span> has been formally registered. You can now issue the keys.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button onClick={() => navigate('/bookings')} size="lg" className="px-10">Back to Ledger</Button>
             <Button variant="secondary" onClick={() => navigate(`/agreements/${submittedId}/pdf`)} size="lg" className="px-10" icon={<AppIcon icon={ICONS.FileText} />}>Open PDF Document</Button>
@@ -413,7 +413,7 @@ const NewBooking: React.FC = () => {
   return (
     <PageContainer variant="form">
       <PageHeader title="Issue Lease" description="Generate a binding vehicle hire agreement for a validated hirer." backAction={() => navigate('/bookings')} />
-      <Card className="p-8 sm:p-12 mb-32 border-gray-200 shadow-xl shadow-gray-200/50">
+      <Card className="p-8 sm:p-12 mb-32 border-slate-800 shadow-xl shadow-gray-200/50">
         <FormProvider {...methods}>
           <form className="space-y-12">
             <StepHeader currentStep={currentStep} totalSteps={STEPS.length} title={STEPS[currentStep - 1].title} />

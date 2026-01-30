@@ -35,16 +35,16 @@ const StepHeader: React.FC<{ currentStep: number; totalSteps: number; title: str
   <div className="space-y-4 mb-10">
     <div className="flex items-center justify-between">
       <div>
-        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Step {currentStep} of {totalSteps}</p>
-        <h2 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h2>
+        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Step {currentStep} of {totalSteps}</p>
+        <h2 className="text-2xl font-bold text-slate-100 tracking-tight">{title}</h2>
       </div>
       <div className="hidden sm:flex gap-2">
         {STEPS.map((s) => (
-          <div key={s.id} className={`w-2 h-2 rounded-full transition-all ${s.id <= currentStep ? 'bg-blue-600 scale-125 shadow-sm' : 'bg-gray-200'}`} />
+          <div key={s.id} className={`w-2 h-2 rounded-full transition-all ${s.id <= currentStep ? 'bg-blue-600 scale-125 shadow-sm' : 'bg-slate-800'}`} />
         ))}
       </div>
     </div>
-    <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+    <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
       <div className="h-full bg-blue-600 transition-all duration-500 ease-out" style={{ width: `${(currentStep / totalSteps) * 100}%` }} />
     </div>
   </div>
@@ -79,7 +79,7 @@ const NewCustomer: React.FC = () => {
   return (
     <PageContainer variant="form">
       <PageHeader title="New Hirer" description="Onboard a new lease participant." backAction={() => navigate('/customers')} />
-      <Card className="p-8 sm:p-12 mb-32 border-gray-100 shadow-sm">
+      <Card className="p-8 sm:p-12 mb-32 border-slate-800 shadow-sm">
         <FormProvider {...methods}>
           <form className="space-y-12">
             <StepHeader currentStep={currentStep} totalSteps={STEPS.length} title={STEPS[currentStep - 1].title} />
@@ -122,21 +122,21 @@ const NewCustomer: React.FC = () => {
               )}
 
               {currentStep === 4 && (
-                <div className="text-center py-20 bg-gray-50/30 rounded-3xl border-2 border-dashed border-gray-100 max-w-2xl mx-auto">
-                   <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <div className="text-center py-20 bg-slate-900/30 rounded-3xl border-2 border-dashed border-slate-800 max-w-2xl mx-auto">
+                   <div className="w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
                      <AppIcon icon={ICONS.ShieldCheck} size={40} className="text-emerald-500" />
                    </div>
-                   <h3 className="text-2xl font-bold text-gray-900 tracking-tight mb-2">Verification Review</h3>
-                   <p className="text-gray-500 text-base mb-10 max-w-sm mx-auto leading-relaxed">Ensure physical documents and IDs match the provided data exactly.</p>
-                   <label className="group relative flex items-start gap-4 p-6 bg-white border-2 border-gray-200 rounded-3xl cursor-pointer text-left mx-auto max-w-sm hover:border-blue-500 hover:bg-blue-50/30 transition-all">
+                   <h3 className="text-2xl font-bold text-slate-100 tracking-tight mb-2">Verification Review</h3>
+                   <p className="text-slate-500 text-base mb-10 max-w-sm mx-auto leading-relaxed">Ensure physical documents and IDs match the provided data exactly.</p>
+                  <label className="group relative flex items-start gap-4 p-6 bg-slate-900 border-2 border-slate-800 rounded-3xl cursor-pointer text-left mx-auto max-w-sm hover:border-blue-500/60 hover:bg-blue-500/10 transition-all">
                       <input 
                         type="checkbox" 
                         {...methods.register('confirmData', { required: true })} 
-                        className="w-6 h-6 rounded-lg border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 outline-none transition-all" 
+                        className="w-6 h-6 rounded-lg border-slate-700 text-blue-300 focus:ring-blue-400 mt-1 outline-none transition-all" 
                       />
                       <div>
-                        <p className="text-base font-bold text-gray-900 group-hover:text-blue-700 transition-colors">Documents Sighted & Verified</p>
-                        <p className="text-xs text-gray-400 font-black uppercase tracking-widest mt-1">Legally Required Confirmation</p>
+                        <p className="text-base font-bold text-slate-100 group-hover:text-blue-700 transition-colors">Documents Sighted & Verified</p>
+                        <p className="text-xs text-slate-500 font-black uppercase tracking-widest mt-1">Legally Required Confirmation</p>
                       </div>
                    </label>
                 </div>

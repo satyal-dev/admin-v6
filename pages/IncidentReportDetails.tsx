@@ -42,7 +42,7 @@ const IncidentReportDetails: React.FC = () => {
       <PageContainer variant="details">
         <div className="py-20 text-center">
           <AppIcon icon={ICONS.Search} size={48} className="mx-auto text-gray-200 mb-4" />
-          <h2 className="text-2xl font-black text-gray-900">Report Not Found</h2>
+          <h2 className="text-2xl font-black text-slate-100">Report Not Found</h2>
           <Button variant="secondary" className="mt-4" onClick={() => navigate('/incident-reports')}>Back to List</Button>
         </div>
       </PageContainer>
@@ -98,13 +98,13 @@ const IncidentReportDetails: React.FC = () => {
       />
 
       {report.source === 'portal' && (
-        <div className="bg-blue-600 text-white p-4 rounded-2xl flex items-center gap-4 shadow-lg shadow-blue-200/50">
-           <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+        <div className="bg-blue-500/10 text-blue-100 p-4 rounded-2xl flex items-center gap-4 shadow-lg shadow-blue-500/20 border border-blue-500/25">
+           <div className="w-10 h-10 rounded-xl bg-slate-900/80 flex items-center justify-center">
              <AppIcon icon={ICONS.Globe} size={24} />
            </div>
            <div>
              <p className="text-sm font-black uppercase tracking-widest">Portal Submission</p>
-             <p className="text-xs font-bold opacity-80 italic">Reported by Hirer via Customer Portal at {format(new Date(report.reportedAt), 'HH:mm dd MMM yyyy')}</p>
+             <p className="text-xs font-bold text-blue-100/80 italic">Reported by Hirer via Customer Portal at {format(new Date(report.reportedAt), 'HH:mm dd MMM yyyy')}</p>
            </div>
         </div>
       )}
@@ -113,43 +113,43 @@ const IncidentReportDetails: React.FC = () => {
         <div className="lg:col-span-2 space-y-10">
           {/* Linked Entities Bar */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-             <Card className="p-4 flex items-center gap-4 bg-slate-50 border-gray-200">
+             <Card className="p-4 flex items-center gap-4 bg-slate-900 border-slate-800">
                 <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
                    <AppIcon icon={ICONS.Car} size={20} />
                 </div>
                 <div className="min-w-0">
-                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Asset</p>
-                   <p className="text-sm font-black text-gray-900 truncate">{report.vehicleRego || 'N/A'}</p>
+                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Asset</p>
+                   <p className="text-sm font-black text-slate-100 truncate">{report.vehicleRego || 'N/A'}</p>
                 </div>
-                <button onClick={() => navigate(`/vehicles/${report.vehicleId}`)} className="ml-auto p-2 text-gray-300 hover:text-gray-900 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>
+                <button onClick={() => navigate(`/vehicles/${report.vehicleId}`)} className="ml-auto p-2 text-slate-300 hover:text-slate-100 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>
              </Card>
 
-             <Card className="p-4 flex items-center gap-4 bg-slate-50 border-gray-200">
+             <Card className="p-4 flex items-center gap-4 bg-slate-900 border-slate-800">
                 <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">
                    <AppIcon icon={ICONS.Users} size={20} />
                 </div>
                 <div className="min-w-0">
-                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Reporter</p>
-                   <p className="text-sm font-black text-gray-900 truncate">{report.hirerName || 'Anonymous'}</p>
+                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Reporter</p>
+                   <p className="text-sm font-black text-slate-100 truncate">{report.hirerName || 'Anonymous'}</p>
                 </div>
-                <button onClick={() => navigate(`/customers/${report.hirerId}`)} className="ml-auto p-2 text-gray-300 hover:text-gray-900 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>
+                <button onClick={() => navigate(`/customers/${report.hirerId}`)} className="ml-auto p-2 text-slate-300 hover:text-slate-100 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>
              </Card>
 
-             <Card className="p-4 flex items-center gap-4 bg-slate-50 border-gray-200">
+             <Card className="p-4 flex items-center gap-4 bg-slate-900 border-slate-800">
                 <div className="w-10 h-10 rounded-xl bg-slate-400 text-white flex items-center justify-center">
                    <AppIcon icon={ICONS.CalendarRange} size={20} />
                 </div>
                 <div className="min-w-0">
-                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Agreement</p>
-                   <p className="text-sm font-black text-gray-900 truncate">{report.agreementId || 'Manual Link'}</p>
+                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Agreement</p>
+                   <p className="text-sm font-black text-slate-100 truncate">{report.agreementId || 'Manual Link'}</p>
                 </div>
-                {report.agreementId && <button onClick={() => navigate(`/bookings/${report.agreementId}`)} className="ml-auto p-2 text-gray-300 hover:text-gray-900 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>}
+                {report.agreementId && <button onClick={() => navigate(`/bookings/${report.agreementId}`)} className="ml-auto p-2 text-slate-300 hover:text-slate-100 transition-colors"><AppIcon icon={ICONS.ExternalLink} size={16} /></button>}
              </Card>
           </div>
 
           {/* Narrative & Details */}
           <Card className="p-8 space-y-8">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-6">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-6">
               <div className="flex items-center gap-4">
                  <Badge variant={getStatusVariant(report.status)}>{report.status}</Badge>
                  <Badge variant={getSeverityVariant(report.severity)}>{report.severity}</Badge>
@@ -159,8 +159,8 @@ const IncidentReportDetails: React.FC = () => {
             </div>
 
             <div className="space-y-6">
-              <h3 className="text-xl font-black text-gray-900 tracking-tight">Incident Description</h3>
-              <p className="text-base text-gray-600 leading-relaxed font-medium whitespace-pre-wrap bg-slate-50 p-6 rounded-2xl border border-gray-100">
+              <h3 className="text-xl font-black text-slate-100 tracking-tight">Incident Description</h3>
+              <p className="text-base text-slate-300 leading-relaxed font-medium whitespace-pre-wrap bg-slate-900 p-6 rounded-2xl border border-slate-800">
                 {report.description}
               </p>
             </div>
@@ -168,19 +168,19 @@ const IncidentReportDetails: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                {report.location && (
                   <div className="space-y-2">
-                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Reported Location</p>
-                    <div className="flex items-center gap-3 p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Reported Location</p>
+                    <div className="flex items-center gap-3 p-4 bg-slate-900 border border-slate-800 rounded-xl shadow-sm">
                        <AppIcon icon={ICONS.Globe} className="text-blue-500" size={20} />
-                       <span className="text-sm font-bold text-gray-700">{report.location}</span>
+                       <span className="text-sm font-bold text-slate-200">{report.location}</span>
                     </div>
                   </div>
                )}
                <div className="space-y-2">
-                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Metadata</p>
-                 <div className="grid grid-cols-2 gap-3 text-[11px] font-bold text-gray-500 uppercase">
-                    <div className="bg-slate-50 p-2 rounded-lg border border-gray-100">Drivable: <span className={report.isDrivable ? 'text-emerald-600' : 'text-red-600'}>{report.isDrivable ? 'YES' : 'NO'}</span></div>
-                    {report.policeReportNumber && <div className="bg-slate-50 p-2 rounded-lg border border-gray-100">POLICE: {report.policeReportNumber}</div>}
-                    {report.damageAreas && report.damageAreas.length > 0 && <div className="col-span-2 bg-slate-50 p-2 rounded-lg border border-gray-100">AREAS: {report.damageAreas.join(', ')}</div>}
+                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Metadata</p>
+                 <div className="grid grid-cols-2 gap-3 text-[11px] font-bold text-slate-500 uppercase">
+                    <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">Drivable: <span className={report.isDrivable ? 'text-emerald-600' : 'text-red-600'}>{report.isDrivable ? 'YES' : 'NO'}</span></div>
+                    {report.policeReportNumber && <div className="bg-slate-900 p-2 rounded-lg border border-slate-800">POLICE: {report.policeReportNumber}</div>}
+                    {report.damageAreas && report.damageAreas.length > 0 && <div className="col-span-2 bg-slate-900 p-2 rounded-lg border border-slate-800">AREAS: {report.damageAreas.join(', ')}</div>}
                  </div>
                </div>
             </div>
@@ -188,7 +188,7 @@ const IncidentReportDetails: React.FC = () => {
 
           {/* Third Party Details */}
           {report.isOtherDriverFaulty && (
-            <Card className="p-8 space-y-8 border-red-100 bg-red-50/20">
+            <Card className="p-8 space-y-8 border-red-500/25 bg-red-500/10">
                <h3 className="text-xl font-black text-red-600 tracking-tight flex items-center gap-3">
                  <AppIcon icon={ICONS.Warning} size={24} />
                  Third Party Information
@@ -196,8 +196,8 @@ const IncidentReportDetails: React.FC = () => {
                
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Driver Name</p>
-                    <p className="text-lg font-black text-slate-900">{report.otherDriverName || 'Not recorded'}</p>
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Driver Name</p>
+                    <p className="text-lg font-black text-slate-100">{report.otherDriverName || 'Not recorded'}</p>
                   </div>
                </div>
 
@@ -206,7 +206,7 @@ const IncidentReportDetails: React.FC = () => {
                     <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">License Front</p>
                     <div 
                       onClick={() => report.otherDriverLicenseFront && setActiveMedia({ url: report.otherDriverLicenseFront, type: 'image', filename: 'License Front', createdAt: report.createdAt })}
-                      className="aspect-[1.58/1] rounded-2xl bg-white border border-red-100 overflow-hidden flex items-center justify-center cursor-zoom-in"
+                      className="aspect-[1.58/1] rounded-2xl bg-slate-900 border border-red-500/25 overflow-hidden flex items-center justify-center cursor-zoom-in"
                     >
                       {report.otherDriverLicenseFront ? (
                         <img src={report.otherDriverLicenseFront} className="w-full h-full object-cover" alt="TP License Front" />
@@ -219,7 +219,7 @@ const IncidentReportDetails: React.FC = () => {
                     <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">License Back</p>
                     <div 
                       onClick={() => report.otherDriverLicenseBack && setActiveMedia({ url: report.otherDriverLicenseBack, type: 'image', filename: 'License Back', createdAt: report.createdAt })}
-                      className="aspect-[1.58/1] rounded-2xl bg-white border border-red-100 overflow-hidden flex items-center justify-center cursor-zoom-in"
+                      className="aspect-[1.58/1] rounded-2xl bg-slate-900 border border-red-500/25 overflow-hidden flex items-center justify-center cursor-zoom-in"
                     >
                       {report.otherDriverLicenseBack ? (
                         <img src={report.otherDriverLicenseBack} className="w-full h-full object-cover" alt="TP License Back" />
@@ -232,13 +232,13 @@ const IncidentReportDetails: React.FC = () => {
 
                {report.otherDriverDamageAttachments && report.otherDriverDamageAttachments.length > 0 && (
                  <div className="space-y-6">
-                    <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Third Party Damage Evidence</p>
+                    <p className="text-sm font-black text-slate-500 uppercase tracking-widest">Third Party Damage Evidence</p>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       {report.otherDriverDamageAttachments.map((att, i) => (
                         <div 
                           key={i} 
                           onClick={() => setActiveMedia(att)}
-                          className="aspect-square rounded-2xl overflow-hidden border border-red-100 group relative bg-white cursor-zoom-in"
+                          className="aspect-square rounded-2xl overflow-hidden border border-red-500/25 group relative bg-slate-900 cursor-zoom-in"
                         >
                           <img src={att.url} className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" alt={`TP Damage ${i}`} />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
@@ -254,7 +254,7 @@ const IncidentReportDetails: React.FC = () => {
 
           {/* Media Evidence Gallery */}
           <section className="space-y-6">
-            <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+            <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
               <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
               Fleet Vehicle Evidence
             </h3>
@@ -264,7 +264,7 @@ const IncidentReportDetails: React.FC = () => {
                   <div 
                     key={i} 
                     onClick={() => setActiveMedia(att)}
-                    className="aspect-square rounded-2xl overflow-hidden border border-gray-200 group relative bg-gray-100 cursor-zoom-in"
+                    className="aspect-square rounded-2xl overflow-hidden border border-slate-800 group relative bg-slate-900 cursor-zoom-in"
                   >
                     {att.type === 'image' ? (
                       <img src={att.url} className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" alt={`Evidence ${i}`} />
@@ -294,7 +294,7 @@ const IncidentReportDetails: React.FC = () => {
         {/* Action Sidebar */}
         <div className="space-y-8">
           <Card className="p-8 space-y-6 sticky top-8">
-            <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest mb-6">Commercials & Admin</h3>
+            <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest mb-6">Commercials & Admin</h3>
             
             <div className="p-6 bg-slate-900 text-white rounded-[2.5rem] shadow-xl shadow-slate-200">
               <p className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-1">Repair Estimate</p>
@@ -305,7 +305,7 @@ const IncidentReportDetails: React.FC = () => {
             </div>
 
             <div className="space-y-4 pt-4">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Administrative Actions</p>
+               <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Administrative Actions</p>
                <div className="grid grid-cols-1 gap-2">
                  <Button 
                     variant={report.status === 'In Review' ? 'primary' : 'outline'} 
@@ -337,9 +337,9 @@ const IncidentReportDetails: React.FC = () => {
                </div>
             </div>
 
-            <div className="space-y-4 pt-6 border-t border-gray-100">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Internal Remarks</p>
-               <div className="p-4 bg-slate-50 border border-gray-100 rounded-2xl text-[13px] text-gray-600 font-medium italic min-h-[100px]">
+            <div className="space-y-4 pt-6 border-t border-slate-800">
+               <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Internal Remarks</p>
+               <div className="p-4 bg-slate-900 border border-slate-800 rounded-2xl text-[13px] text-slate-300 font-medium italic min-h-[100px]">
                   {report.adminNotes || 'No internal notes provided yet.'}
                </div>
                <Button variant="ghost" size="sm" className="w-full">Edit Notes</Button>
@@ -356,7 +356,7 @@ const IncidentReportDetails: React.FC = () => {
         size="xl"
         footer={
           <div className="flex justify-between items-center w-full">
-            <span className="text-[10px] font-bold text-gray-400 uppercase">Uploaded {activeMedia && format(new Date(activeMedia.createdAt), 'dd MMM yyyy') }</span>
+            <span className="text-[10px] font-bold text-slate-500 uppercase">Uploaded {activeMedia && format(new Date(activeMedia.createdAt), 'dd MMM yyyy') }</span>
             <Button size="sm" icon={<AppIcon icon={ICONS.Download} />} onClick={() => window.open(activeMedia?.url)}>Download Source</Button>
           </div>
         }

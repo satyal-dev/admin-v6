@@ -75,7 +75,7 @@ const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerify }) => {
               value={digit}
               onChange={(e) => handleChange(idx, e.target.value)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
-              className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-black text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+              className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-black text-slate-100 bg-slate-900 border-2 border-slate-800 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
             />
           ))}
         </div>
@@ -91,12 +91,12 @@ const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerify }) => {
           </Button>
 
           <div className="flex flex-col items-center gap-4">
-            <p className="text-sm font-medium text-slate-400">
+            <p className="text-sm font-medium text-slate-500">
               Didn't receive the code?
             </p>
             {timer > 0 ? (
               <p className="text-sm font-bold text-slate-500">
-                Resend in <span className="text-slate-900">{timer}s</span>
+                Resend in <span className="text-slate-100">{timer}s</span>
               </p>
             ) : (
               <button className="text-sm font-black text-blue-600 hover:text-blue-700 uppercase tracking-widest transition-colors">
@@ -107,7 +107,7 @@ const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerify }) => {
 
           <button 
             onClick={() => navigate('/auth/sign-in')}
-            className="w-full text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors flex items-center justify-center gap-2"
+            className="w-full text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors flex items-center justify-center gap-2"
           >
             <AppIcon icon={ICONS.ChevronLeft} size={16} />
             Try another method

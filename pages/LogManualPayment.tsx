@@ -128,7 +128,7 @@ const LogManualPayment: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
           <div className="lg:col-span-2 space-y-10">
             <Card className="p-8">
-              <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest mb-8 flex items-center gap-2">
+              <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest mb-8 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
                 1. Context & Ledger Link
               </h3>
@@ -143,8 +143,8 @@ const LogManualPayment: React.FC = () => {
                         value={type} 
                         {...register('linkType')} 
                       />
-                      <div className="p-6 border-2 border-slate-100 rounded-3xl flex flex-col items-center gap-3 transition-all group-hover:border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/30">
-                        <AppIcon icon={type === 'Agreement' ? ICONS.CalendarRange : ICONS.FileText} size={28} className="text-slate-400 group-peer-checked:text-blue-600" />
+                      <div className="p-6 border-2 border-slate-800 rounded-3xl flex flex-col items-center gap-3 transition-all group-hover:border-slate-700 peer-checked:border-blue-500/60 peer-checked:bg-blue-500/10">
+                        <AppIcon icon={type === 'Agreement' ? ICONS.CalendarRange : ICONS.FileText} size={28} className="text-slate-500 group-peer-checked:text-blue-200" />
                         <span className="text-sm font-black uppercase tracking-widest">Link to {type}</span>
                       </div>
                     </label>
@@ -166,7 +166,7 @@ const LogManualPayment: React.FC = () => {
             </Card>
 
             <Card className="p-8">
-              <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest mb-8 flex items-center gap-2">
+              <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest mb-8 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
                 2. Commercial Details
               </h3>
@@ -177,7 +177,7 @@ const LogManualPayment: React.FC = () => {
                   type="number" 
                   step="0.01" 
                   placeholder="0.00"
-                  icon={<span className="text-slate-400 font-bold">$</span>}
+                  icon={<span className="text-slate-500 font-bold">$</span>}
                   {...register('amount', { required: 'Required', min: 0.01 })} 
                   error={errors.amount?.message}
                 />
@@ -197,10 +197,10 @@ const LogManualPayment: React.FC = () => {
                 />
 
                 <div className="space-y-2">
-                  <label className="text-[15px] font-bold text-slate-600 uppercase tracking-wide ml-0.5">Method</label>
+                  <label className="text-[15px] font-bold text-slate-300 uppercase tracking-wide ml-0.5">Method</label>
                   <select 
                     {...register('paymentMethod', { required: true })}
-                    className="flex h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                    className="flex h-12 w-full rounded-xl border border-slate-800 bg-slate-900 px-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all"
                   >
                     <option value="Cash">Physical Cash</option>
                     <option value="Bank Transfer">Bank Transfer (EFT)</option>
@@ -210,10 +210,10 @@ const LogManualPayment: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[15px] font-bold text-slate-600 uppercase tracking-wide ml-0.5">Final Status</label>
+                  <label className="text-[15px] font-bold text-slate-300 uppercase tracking-wide ml-0.5">Final Status</label>
                   <select 
                     {...register('status', { required: true })}
-                    className="flex h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                    className="flex h-12 w-full rounded-xl border border-slate-800 bg-slate-900 px-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all"
                   >
                     <option value="Paid">Authorised & Cleared</option>
                     <option value="Pending">Pending Clearance</option>
@@ -223,7 +223,7 @@ const LogManualPayment: React.FC = () => {
             </Card>
 
             <Card className="p-8">
-              <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest mb-8 flex items-center gap-2">
+              <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest mb-8 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
                 3. Audit & Narrative
               </h3>
@@ -231,9 +231,9 @@ const LogManualPayment: React.FC = () => {
               <div className="space-y-8">
                 <Input label="External Reference" placeholder="e.g. Receipt #, Bank Txn ID" {...register('reference')} />
                 <div className="space-y-2">
-                  <label className="text-[15px] font-bold text-slate-600 uppercase tracking-wide ml-0.5">Technical Notes</label>
+                  <label className="text-[15px] font-bold text-slate-300 uppercase tracking-wide ml-0.5">Technical Notes</label>
                   <textarea 
-                    className="flex min-h-[120px] w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all resize-none"
+                    className="flex min-h-[120px] w-full rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4 text-base focus:ring-2 focus:ring-slate-900 outline-none transition-all resize-none"
                     placeholder="Provide additional context for the ledger entry..."
                     {...register('notes')}
                   />
@@ -243,7 +243,7 @@ const LogManualPayment: React.FC = () => {
           </div>
 
           <div className="space-y-8 sticky top-10">
-            <Card className="overflow-hidden shadow-lg border-slate-100">
+            <Card className="overflow-hidden shadow-lg border-slate-800">
               <div className="p-6 bg-slate-900 text-white flex justify-between items-center">
                 <div>
                   <h4 className="text-[10px] font-black uppercase text-white/40 tracking-widest leading-none mb-1">Target Account</h4>
@@ -259,18 +259,18 @@ const LogManualPayment: React.FC = () => {
                   </div>
                 ) : (
                   <div className="space-y-6 animate-in fade-in slide-in-from-top-4 duration-500">
-                    <div className="flex justify-between items-center py-2 border-b border-slate-50">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Source ID</span>
-                      <span className="text-base font-black text-slate-900">{selectedEntity.id}</span>
+                    <div className="flex justify-between items-center py-2 border-b border-slate-800">
+                      <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Source ID</span>
+                      <span className="text-base font-black text-slate-100">{selectedEntity.id}</span>
                     </div>
                     <div className="flex justify-between items-center py-2">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Balance Impact</span>
-                      <span className="text-2xl font-black text-slate-900">-${Number(watch('amount') || 0).toLocaleString()}</span>
+                      <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Balance Impact</span>
+                      <span className="text-2xl font-black text-slate-100">-${Number(watch('amount') || 0).toLocaleString()}</span>
                     </div>
                     <div className="pt-4">
-                       <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center gap-3">
-                          <AppIcon icon={ICONS.CheckCircle2} size={18} className="text-emerald-500" />
-                          <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-tight">Ledger auto-sync active</p>
+                       <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center gap-3">
+                          <AppIcon icon={ICONS.CheckCircle2} size={18} className="text-emerald-300" />
+                          <p className="text-[11px] font-bold text-emerald-200 uppercase tracking-tight">Ledger auto-sync active</p>
                        </div>
                     </div>
                   </div>

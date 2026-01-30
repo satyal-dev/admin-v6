@@ -51,26 +51,26 @@ const Invoices: React.FC = () => {
         {invoices.length > 0 ? (
           <Table headers={['Reference', 'Hirer / ID', 'Financials', 'Due Date', 'Status', 'Actions']}>
             {invoices.map(inv => (
-              <tr key={inv.id} className="hover:bg-slate-50/50 transition-colors group">
+              <tr key={inv.id} className="hover:bg-slate-900/50 transition-colors group">
                 <td className="px-6 py-6">
                   <button 
                     onClick={() => navigate(`/invoices/${inv.id}`)}
-                    className="font-black text-slate-900 text-lg tracking-tight hover:text-blue-600 transition-colors"
+                    className="font-black text-slate-100 text-lg tracking-tight hover:text-blue-600 transition-colors"
                   >
                     {inv.id}
                   </button>
-                  <p className="text-[10px] text-slate-400 font-bold uppercase mt-1.5 tracking-widest">Agreement: {inv.bookingId}</p>
+                  <p className="text-[10px] text-slate-500 font-bold uppercase mt-1.5 tracking-widest">Agreement: {inv.bookingId}</p>
                 </td>
                 <td className="px-6 py-6">
-                  <p className="text-base font-black text-slate-900 leading-none">{inv.customerName}</p>
-                  <p className="text-xs text-slate-400 font-medium mt-2 truncate max-w-[180px]">{inv.customerEmail || 'No contact email'}</p>
+                  <p className="text-base font-black text-slate-100 leading-none">{inv.customerName}</p>
+                  <p className="text-xs text-slate-500 font-medium mt-2 truncate max-w-[180px]">{inv.customerEmail || 'No contact email'}</p>
                 </td>
                 <td className="px-6 py-6">
-                  <p className="text-lg font-black text-slate-900">${inv.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
-                  <p className="text-[10px] text-slate-400 font-bold uppercase mt-1 tracking-widest">Gross Balance</p>
+                  <p className="text-lg font-black text-slate-100">${inv.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                  <p className="text-[10px] text-slate-500 font-bold uppercase mt-1 tracking-widest">Gross Balance</p>
                 </td>
                 <td className="px-6 py-6">
-                  <p className="text-sm font-bold text-slate-600">{new Date(inv.dueDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p className="text-sm font-bold text-slate-300">{new Date(inv.dueDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </td>
                 <td className="px-6 py-6">
                   <Badge variant={inv.status === 'Paid' ? 'success' : inv.status === 'Overdue' ? 'danger' : 'warning'}>
@@ -85,7 +85,7 @@ const Invoices: React.FC = () => {
                     <Button variant="ghost" size="sm" className="p-2.5 h-auto rounded-xl" onClick={() => handleEmail(inv.customerEmail || 'client@example.com')}>
                       <AppIcon icon={ICONS.Mail} size={18} />
                     </Button>
-                    <Button variant="ghost" size="sm" className="p-2.5 h-auto rounded-xl text-red-500 hover:bg-red-50" onClick={() => handleDelete(inv.id)}>
+                    <Button variant="ghost" size="sm" className="p-2.5 h-auto rounded-xl text-red-300 hover:bg-red-500/10" onClick={() => handleDelete(inv.id)}>
                       <AppIcon icon={ICONS.Trash} size={18} />
                     </Button>
                   </div>

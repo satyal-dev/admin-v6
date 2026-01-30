@@ -98,9 +98,9 @@ const Transactions: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {metrics.map((m, i) => (
           <Card key={i} className="p-6">
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">{m.label}</p>
+            <p className="text-xs font-black text-slate-500 uppercase tracking-widest">{m.label}</p>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-black text-slate-900 tracking-tight">{m.value}</span>
+              <span className="text-3xl font-black text-slate-100 tracking-tight">{m.value}</span>
               <span className={`text-xs font-bold ${m.trend === 'up' ? 'text-emerald-600' : 'text-red-600'}`}>
                 {m.trend === 'up' ? '↑' : '↓'} {Math.abs(m.change)}%
               </span>
@@ -110,7 +110,7 @@ const Transactions: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <Card className="p-4 sm:p-6 bg-slate-50/50 border-slate-100">
+      <Card className="p-4 sm:p-6 bg-slate-900/50 border-slate-800">
         <div className="flex flex-col lg:flex-row gap-4 items-center">
           <div className="flex-1 w-full">
             <Input 
@@ -127,7 +127,7 @@ const Transactions: React.FC = () => {
               placeholder="Date Range"
             />
             <select 
-              className="flex h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold focus:ring-2 focus:ring-slate-900"
+              className="flex h-11 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-bold focus:ring-2 focus:ring-slate-900"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
@@ -138,7 +138,7 @@ const Transactions: React.FC = () => {
               <option value="Refunded">Refunded</option>
             </select>
             <select 
-              className="flex h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold focus:ring-2 focus:ring-slate-900"
+              className="flex h-11 w-full rounded-xl border border-slate-800 bg-slate-900 px-3 text-sm font-bold focus:ring-2 focus:ring-slate-900"
               value={methodFilter}
               onChange={(e) => setMethodFilter(e.target.value)}
             >
@@ -157,23 +157,23 @@ const Transactions: React.FC = () => {
         <div className="hidden md:block">
           <Table headers={['Transaction', 'Customer', 'Reference', 'Amount', 'Method', 'Status', 'Actions']}>
             {filteredTransactions.map(txn => (
-              <tr key={txn.id} className="hover:bg-slate-50/50 transition-colors group">
+              <tr key={txn.id} className="hover:bg-slate-900/50 transition-colors group">
                 <td className="px-6 py-5">
-                  <p className="text-base font-black text-slate-900 tracking-tight leading-none">{txn.id}</p>
-                  <p className="text-[10px] text-slate-400 font-bold uppercase mt-1.5">{format(new Date(txn.date), 'MMM d, h:mm a')}</p>
+                  <p className="text-base font-black text-slate-100 tracking-tight leading-none">{txn.id}</p>
+                  <p className="text-[10px] text-slate-500 font-bold uppercase mt-1.5">{format(new Date(txn.date), 'MMM d, h:mm a')}</p>
                 </td>
                 <td className="px-6 py-5">
-                  <p className="text-base font-bold text-slate-700 leading-tight">{txn.customerName}</p>
-                  <p className="text-xs text-slate-400 font-medium truncate max-w-[150px]">{txn.customerEmail}</p>
+                  <p className="text-base font-bold text-slate-200 leading-tight">{txn.customerName}</p>
+                  <p className="text-xs text-slate-500 font-medium truncate max-w-[150px]">{txn.customerEmail}</p>
                 </td>
                 <td className="px-6 py-5">
                   <div className="flex items-center gap-2">
                     <Badge variant="neutral">{txn.referenceType}</Badge>
-                    <span className="text-sm font-black text-slate-900">{txn.referenceId}</span>
+                    <span className="text-sm font-black text-slate-100">{txn.referenceId}</span>
                   </div>
                 </td>
                 <td className="px-6 py-5">
-                  <span className="text-lg font-black text-slate-900">${txn.amount.toFixed(2)}</span>
+                  <span className="text-lg font-black text-slate-100">${txn.amount.toFixed(2)}</span>
                 </td>
                 <td className="px-6 py-5">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
@@ -195,22 +195,22 @@ const Transactions: React.FC = () => {
         </div>
 
         {/* Mobile List View */}
-        <div className="md:hidden divide-y divide-slate-100">
+        <div className="md:hidden divide-y divide-slate-800">
           {filteredTransactions.map(txn => (
             <div key={txn.id} className="p-4 space-y-3" onClick={() => navigate(`/transactions/${txn.id}`)}>
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-sm font-black text-slate-900">{txn.id}</p>
+                  <p className="text-sm font-black text-slate-100">{txn.id}</p>
                   <p className="text-xs text-slate-500">{format(new Date(txn.date), 'MMM d, yyyy • h:mm a')}</p>
                 </div>
                 <Badge variant={getStatusVariant(txn.status)}>{txn.status}</Badge>
               </div>
               <div className="flex justify-between items-end">
                 <div>
-                  <p className="text-base font-bold text-slate-800 leading-tight">{txn.customerName}</p>
-                  <p className="text-xs text-slate-400 font-medium">Ref: {txn.referenceId}</p>
+                  <p className="text-base font-bold text-slate-100 leading-tight">{txn.customerName}</p>
+                  <p className="text-xs text-slate-500 font-medium">Ref: {txn.referenceId}</p>
                 </div>
-                <p className="text-xl font-black text-slate-900">${txn.amount.toFixed(2)}</p>
+                <p className="text-xl font-black text-slate-100">${txn.amount.toFixed(2)}</p>
               </div>
             </div>
           ))}
@@ -219,7 +219,7 @@ const Transactions: React.FC = () => {
         {filteredTransactions.length === 0 && (
           <div className="py-20 text-center">
             <ICONS.History size={48} className="mx-auto text-slate-200 mb-4" />
-            <h3 className="text-xl font-black text-slate-900 tracking-tight">No transactions found</h3>
+            <h3 className="text-xl font-black text-slate-100 tracking-tight">No transactions found</h3>
             <p className="text-slate-500 mt-1">Adjust your filters or search query to find records.</p>
             <Button variant="secondary" className="mt-6" onClick={() => { setSearchQuery(''); setStatusFilter('All'); setMethodFilter('All'); setDateRange({from: undefined, to: undefined}); }}>
               Clear All Filters

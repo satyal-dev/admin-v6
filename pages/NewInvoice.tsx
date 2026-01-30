@@ -159,8 +159,8 @@ const NewInvoice: React.FC = () => {
 
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 pb-24">
-          <Card className="max-w-5xl mx-auto shadow-2xl border-slate-200 overflow-visible text-left">
-            <div className="p-8 sm:p-12 border-b border-slate-100 bg-slate-50/50">
+          <Card className="max-w-5xl mx-auto shadow-2xl border-slate-800 overflow-visible text-left">
+            <div className="p-8 sm:p-12 border-b border-slate-800 bg-slate-900/50">
               <div className="flex flex-col md:flex-row justify-between gap-8">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
@@ -168,8 +168,8 @@ const NewInvoice: React.FC = () => {
                       <AppIcon icon={ICONS.Car} className="text-white" size={24} />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-black tracking-tight text-slate-900">TNB CARS</h2>
-                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Premium Fleet Management</p>
+                      <h2 className="text-2xl font-black tracking-tight text-slate-100">TNB CARS</h2>
+                      <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Premium Fleet Management</p>
                     </div>
                   </div>
                   <div className="text-sm text-slate-500 font-medium leading-relaxed">
@@ -180,10 +180,10 @@ const NewInvoice: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col md:items-end gap-4">
-                  <h1 className="text-5xl font-black text-slate-900 tracking-tighter uppercase">Invoice</h1>
+                  <h1 className="text-5xl font-black text-slate-100 tracking-tighter uppercase">Invoice</h1>
                   <div className="flex items-center gap-2">
                     <Badge variant="neutral">DRAFT</Badge>
-                    <span className="text-lg font-black text-slate-900 tracking-tight">#{watch('invoiceNumber')}</span>
+                    <span className="text-lg font-black text-slate-100 tracking-tight">#{watch('invoiceNumber')}</span>
                   </div>
                 </div>
               </div>
@@ -191,7 +191,7 @@ const NewInvoice: React.FC = () => {
 
             <div className="p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-12">
               <div className="space-y-6">
-                <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest border-b border-slate-100 pb-2">Bill To</h3>
+                <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-800 pb-2">Bill To</h3>
                 
                 <div className="space-y-4">
                   {!selectedAgreementId ? (
@@ -203,20 +203,20 @@ const NewInvoice: React.FC = () => {
                       icon={ICONS.CalendarRange}
                     />
                   ) : (
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+                    <div className="p-4 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between animate-in fade-in slide-in-from-top-2">
                        <div className="flex items-center gap-3">
                          <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white">
                            <AppIcon icon={ICONS.FileText} size={18} />
                          </div>
                          <div>
-                           <p className="text-sm font-bold text-slate-900">Linked: {selectedAgreementId}</p>
-                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active Lease Context</p>
+                           <p className="text-sm font-bold text-slate-100">Linked: {selectedAgreementId}</p>
+                           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active Lease Context</p>
                          </div>
                        </div>
                        <button 
                          type="button" 
                          onClick={() => setValue('agreementId', '')}
-                         className="p-1.5 hover:bg-slate-200 rounded-lg text-slate-400 transition-colors"
+                         className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-500 transition-colors"
                        >
                          <AppIcon icon={ICONS.X} size={16} strokeWidth={3} />
                        </button>
@@ -233,7 +233,7 @@ const NewInvoice: React.FC = () => {
               </div>
 
               <div className="space-y-6">
-                <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest border-b border-slate-100 pb-2 mb-6">Invoice Details</h3>
+                <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-800 pb-2 mb-6">Invoice Details</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Controller
                     name="issueDate"
@@ -265,7 +265,7 @@ const NewInvoice: React.FC = () => {
                 </div>
 
                 {watch('vehicleInfo') && (
-                  <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl animate-in fade-in slide-in-from-top-2">
+                  <div className="p-4 bg-blue-500/10 border border-blue-500/25 rounded-2xl animate-in fade-in slide-in-from-top-2">
                     <div className="flex items-center gap-3">
                       <AppIcon icon={ICONS.ShieldCheck} className="text-blue-600" size={18} />
                       <div>
@@ -279,8 +279,8 @@ const NewInvoice: React.FC = () => {
             </div>
 
             <div className="p-8 sm:p-12 space-y-6">
-              <h3 className="text-xs font-black uppercase text-slate-400 tracking-widest border-b border-slate-100 pb-2 flex-1">Line Items</h3>
-              <div className="hidden md:grid grid-cols-12 gap-4 px-4 py-2 text-xs font-black text-slate-400 uppercase tracking-widest">
+              <h3 className="text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-800 pb-2 flex-1">Line Items</h3>
+              <div className="hidden md:grid grid-cols-12 gap-4 px-4 py-2 text-xs font-black text-slate-500 uppercase tracking-widest">
                 <div className="col-span-6">Description</div>
                 <div className="col-span-1 text-center">Qty</div>
                 <div className="col-span-2 text-right">Rate</div>
@@ -290,34 +290,34 @@ const NewInvoice: React.FC = () => {
               <div className="space-y-4">
                 {fields.map((field, index) => (
                   <div key={field.id} className="group animate-in fade-in duration-300">
-                    <div className="flex flex-col md:grid md:grid-cols-12 gap-4 p-4 md:p-2 bg-slate-50 md:bg-transparent rounded-2xl md:rounded-none relative">
+                    <div className="flex flex-col md:grid md:grid-cols-12 gap-4 p-4 md:p-2 bg-slate-900 md:bg-transparent rounded-2xl md:rounded-none relative">
                       <div className="col-span-6">
                         <input 
                           {...register(`lineItems.${index}.description` as const, { required: 'Required' })}
                           placeholder="e.g. Weekly Hire Fee"
-                          className="w-full bg-white md:bg-slate-50 border border-slate-200 md:border-transparent rounded-xl md:rounded-lg px-4 py-2 focus:bg-white focus:border-slate-300 focus:ring-0 transition-all font-bold text-slate-900"
+                          className="w-full bg-slate-900 md:bg-slate-900 border border-slate-800 md:border-transparent rounded-xl md:rounded-lg px-4 py-2 focus:bg-slate-900 focus:border-slate-700 focus:ring-0 transition-all font-bold text-slate-100"
                         />
                       </div>
                       <div className="col-span-1 flex md:block items-center gap-4">
-                        <span className="md:hidden text-xs font-black text-slate-400 uppercase w-12">Qty</span>
+                        <span className="md:hidden text-xs font-black text-slate-500 uppercase w-12">Qty</span>
                         <input 
                           type="number"
                           {...register(`lineItems.${index}.qty` as const, { valueAsNumber: true, required: true })}
-                          className="w-full text-center bg-white md:bg-slate-50 border border-slate-200 md:border-transparent rounded-xl md:rounded-lg px-2 py-2 focus:bg-white focus:border-slate-300 transition-all font-bold"
+                          className="w-full text-center bg-slate-900 md:bg-slate-900 border border-slate-800 md:border-transparent rounded-xl md:rounded-lg px-2 py-2 focus:bg-slate-900 focus:border-slate-700 transition-all font-bold"
                         />
                       </div>
                       <div className="col-span-2 flex md:block items-center gap-4">
-                        <span className="md:hidden text-xs font-black text-slate-400 uppercase w-12">Rate</span>
+                        <span className="md:hidden text-xs font-black text-slate-500 uppercase w-12">Rate</span>
                         <input 
                           type="number"
                           step="0.01"
                           {...register(`lineItems.${index}.rate` as const, { valueAsNumber: true, required: true })}
-                          className="w-full text-right bg-white md:bg-slate-50 border border-slate-200 md:border-transparent rounded-xl md:rounded-lg px-4 py-2 focus:bg-white focus:border-slate-300 transition-all font-black"
+                          className="w-full text-right bg-slate-900 md:bg-slate-900 border border-slate-800 md:border-transparent rounded-xl md:rounded-lg px-4 py-2 focus:bg-slate-900 focus:border-slate-700 transition-all font-black"
                         />
                       </div>
                       <div className="col-span-2 flex md:block items-center gap-4">
-                        <span className="md:hidden text-xs font-black text-slate-400 uppercase w-12">Total</span>
-                        <div className="w-full text-right px-4 py-2 font-black text-slate-900">
+                        <span className="md:hidden text-xs font-black text-slate-500 uppercase w-12">Total</span>
+                        <div className="w-full text-right px-4 py-2 font-black text-slate-100">
                           ${((watch(`lineItems.${index}.qty`) || 0) * (watch(`lineItems.${index}.rate`) || 0)).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         </div>
                       </div>
@@ -347,13 +347,13 @@ const NewInvoice: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-8 sm:p-12 border-t border-slate-100 flex flex-col md:flex-row gap-12 bg-slate-50/30">
+            <div className="p-8 sm:p-12 border-t border-slate-800 flex flex-col md:flex-row gap-12 bg-slate-900/30">
               <div className="flex-1 space-y-6">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-black uppercase text-slate-400 tracking-widest">Internal Notes</label>
+                  <label className="text-xs font-black uppercase text-slate-500 tracking-widest">Internal Notes</label>
                   <textarea 
                     {...register('notes')}
-                    className="w-full bg-white border border-slate-200 rounded-2xl p-4 text-sm focus:ring-2 focus:ring-slate-900 transition-all min-h-[100px]"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 text-sm focus:ring-2 focus:ring-slate-900 transition-all min-h-[100px]"
                     placeholder="Visible to customer..."
                   />
                 </div>
@@ -361,15 +361,15 @@ const NewInvoice: React.FC = () => {
               <div className="w-full md:w-80 space-y-4">
                 <div className="flex justify-between items-center text-slate-500 font-bold">
                   <span>Subtotal</span>
-                  <span className="text-slate-900">${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                  <span className="text-slate-100">${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
                 </div>
-                <div className="h-px bg-slate-200 my-4"></div>
+                <div className="h-px bg-slate-800 my-4"></div>
                 <div className="flex justify-between items-end">
                   <div className="space-y-0.5">
-                    <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Total Due</p>
+                    <p className="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Total Due</p>
                     <p className="text-xs font-bold text-slate-500 uppercase">AUD</p>
                   </div>
-                  <div className="text-4xl font-black text-slate-900 tracking-tight">
+                  <div className="text-4xl font-black text-slate-100 tracking-tight">
                     ${total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </div>
                 </div>

@@ -55,7 +55,7 @@ const ForgotPassword: React.FC = () => {
 
           <Link 
             to="/auth/sign-in" 
-            className="flex items-center justify-center gap-2 text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors"
+            className="flex items-center justify-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors"
           >
             <AppIcon icon={ICONS.ChevronLeft} size={16} />
             Back to sign in
